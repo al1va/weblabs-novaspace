@@ -89,3 +89,52 @@
 .reviews-swiper .swiper-slide > figure {
   height: 100%;
 }
+
+/* --- Калькулятор площі: інтерактивний слайдер --- */
+#area {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#area::-webkit-slider-runnable-track {
+  height: 8px;
+  background: var(--color-gray);
+  border-radius: 4px;
+  border: none;
+}
+
+#area::-moz-range-track {
+  height: 8px;
+  background: var(--color-gray);
+  border-radius: 4px;
+  border: none;
+}
+
+#area::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 4px rgba(27, 31, 31, 0.25);
+}
+
+#area::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #fff;
+}
+
+#area:focus {
+  outline: none;
+}
+
+#area:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}

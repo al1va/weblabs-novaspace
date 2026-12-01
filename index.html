@@ -334,37 +334,67 @@
         <aside class="mt-16 max-w-2xl rounded-md bg-brown p-6 md:p-12" aria-labelledby="calculator-title">
           <h3 class="font-heading text-2xl font-bold text-white" id="calculator-title">Розрахувати орієнтовну вартість</h3>
 
-          <form class="mt-6" action="#" method="get">
-            <fieldset class="grid gap-4 md:grid-cols-2">
-              <legend class="mb-2 font-bold text-white md:col-span-2">Параметри проєкту</legend>
+          <form class="mt-6 grid gap-6 md:grid-cols-2 md:gap-8" novalidate>
+            <fieldset class="grid gap-4 md:col-span-2">
+              <legend class="mb-2 font-bold text-white">Параметри проєкту</legend>
 
               <p>
-                <label class="text-white" for="project-type">Тип проєкту</label>
-                <select class="mt-1 min-h-11 w-full rounded-sm border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent" id="project-type" name="project-type">
-                  <option value="interior">Дизайн інтер'єру</option>
-                  <option value="architecture">Архітектура</option>
-                  <option value="commercial">Комерційний простір</option>
+                <label class="mb-1 block font-bold text-white" for="area">
+                  Площа об'єкта, м²
+                </label>
+                <output
+                  id="area-value"
+                  for="area"
+                  class="mb-1 block font-mono text-sm text-white"
+                  aria-live="polite"
+                >10 м²</output>
+                <input
+                  id="area"
+                  name="area"
+                  type="range"
+                  min="10"
+                  max="1000"
+                  step="1"
+                  value="10"
+                  class="block h-11 w-full appearance-none cursor-pointer bg-white rounded-lg border border-gray focus:outline-none focus:ring-4 focus:ring-accent"
+                  aria-invalid="false"
+                  aria-describedby="error-area"
+                  aria-valuemin="10"
+                  aria-valuemax="1000"
+                  aria-valuenow="10"
+                >
+                <span id="error-area" class="hidden mt-1 block rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert">Введіть площу від 10 до 1000 м²</span>
+              </p>
+
+              <p>
+                <label class="mb-1 block font-bold text-white" for="project-type">Тип проєкту</label>
+                <select
+                  id="project-type"
+                  name="project-type"
+                  class="block h-11 w-full rounded-xl border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent"
+                >
+                  <option value="apartment">Квартира — 400 грн/м²</option>
+                  <option value="house">Приватний будинок — 500 грн/м²</option>
+                  <option value="commercial">Комерційний об'єкт (бізнес) — 600 грн/м²</option>
                 </select>
               </p>
 
-              <p>
-                <label class="text-white" for="project-area">Площа, м²</label>
-                <input
-                  class="mt-1 min-h-11 w-full rounded-sm border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent"
-                  id="project-area"
-                  name="project-area"
-                  type="number"
-                  min="1"
-                  inputmode="numeric"
-                >
+              <p class="flex flex-col gap-3">
+                <label class="flex items-center gap-2 text-white" for="viz-opt">
+                  <input type="checkbox" id="viz-opt" name="viz-opt" class="rounded text-accent focus:ring-accent">
+                  <span>3D-візуалізація (+5 000 грн)</span>
+                </label>
+                <label class="flex items-center gap-2 text-white" for="supervision-opt">
+                  <input type="checkbox" id="supervision-opt" name="supervision-opt" class="rounded text-accent focus:ring-accent">
+                  <span>Авторський нагляд (+8 000 грн)</span>
+                </label>
               </p>
             </fieldset>
 
-            <button class="mt-6 rounded-full bg-accent px-5 py-3 font-bold text-dark transition-colors hover:bg-white focus:outline-none focus:ring-4 focus:ring-accent" type="submit">Розрахувати вартість</button>
-
-            <output class="mt-4 block text-white" name="estimated-price" aria-live="polite">
-              Вартість буде розрахована після заповнення форми.
-            </output>
+            <p class="flex flex-col gap-1">
+              <span class="text-sm text-muted">Орієнтовна вартість проєкту</span>
+              <output id="total-price" class="block font-heading text-2xl font-bold text-accent" aria-live="polite">—</output>
+            </p>
           </form>
         </aside>
       </section>
@@ -711,5 +741,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
   <!-- Ініціалізація інтерактивних елементів у окремому файлі -->
   <script src="js/main.js" defer></script>
+  <script src="js/widget.js" defer></script>
   </body>
 </html>
