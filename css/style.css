@@ -77,17 +77,55 @@
   border: 0;
 }
 
-/* Відступи для каруселі відгуків, щоб пагінація і стрілки не накладалися на слайди. */
-.reviews-swiper {
-  padding-bottom: 3rem;
-}
-
 .reviews-swiper .swiper-slide {
   height: auto;
 }
 
 .reviews-swiper .swiper-slide > figure {
   height: 100%;
+}
+
+/* Панель керування відгуками: стрілки й пагінація винесені під карусель,
+   тому скидаємо абсолютне позиціонування, яке Swiper задає за замовчуванням. */
+#reviews .swiper-button-prev,
+#reviews .swiper-button-next {
+  position: static;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-primary-accessible);
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+#reviews .swiper-button-prev::after,
+#reviews .swiper-button-next::after {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#reviews .swiper-button-prev:hover,
+#reviews .swiper-button-next:hover {
+  border-color: var(--color-primary-accessible);
+  background: var(--color-primary-accessible);
+  color: var(--color-white);
+}
+
+#reviews .swiper-button-prev.swiper-button-disabled,
+#reviews .swiper-button-next.swiper-button-disabled {
+  opacity: 0.35;
+}
+
+#reviews .swiper-pagination {
+  position: static;
+  width: auto;
+}
+
+#reviews .swiper-pagination .swiper-pagination-bullet {
+  background: var(--color-primary-accessible);
 }
 
 /* --- Калькулятор площі: інтерактивний слайдер --- */

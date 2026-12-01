@@ -342,27 +342,35 @@
                 <label class="mb-1 block font-bold text-white" for="area">
                   Площа об'єкта, м²
                 </label>
-                <output
-                  id="area-value"
-                  for="area"
-                  class="mb-1 block font-mono text-sm text-white"
-                  aria-live="polite"
-                >10 м²</output>
-                <input
-                  id="area"
-                  name="area"
-                  type="range"
-                  min="10"
-                  max="1000"
-                  step="1"
-                  value="10"
-                  class="block h-11 w-full appearance-none cursor-pointer bg-white rounded-lg border border-gray focus:outline-none focus:ring-4 focus:ring-accent"
-                  aria-invalid="false"
-                  aria-describedby="error-area"
-                  aria-valuemin="10"
-                  aria-valuemax="1000"
-                  aria-valuenow="10"
-                >
+                <span class="mt-1 flex items-center gap-3">
+                  <input
+                    id="area"
+                    name="area"
+                    type="range"
+                    min="10"
+                    max="1000"
+                    step="1"
+                    value="10"
+                    class="block h-11 min-w-0 flex-1 appearance-none cursor-pointer bg-white rounded-lg border border-gray focus:outline-none focus:ring-4 focus:ring-accent"
+                    aria-valuemin="10"
+                    aria-valuemax="1000"
+                    aria-valuenow="10"
+                  >
+                  <label class="sr-only" for="area-number">Площа об'єкта, м² — введення числом</label>
+                  <input
+                    id="area-number"
+                    name="area-number"
+                    type="number"
+                    min="10"
+                    max="1000"
+                    step="1"
+                    value="10"
+                    inputmode="numeric"
+                    class="h-11 w-24 shrink-0 rounded-lg border border-gray bg-white px-3 text-center font-mono text-dark focus:outline-none focus:ring-4 focus:ring-accent"
+                    aria-invalid="false"
+                    aria-describedby="error-area"
+                  >
+                </span>
                 <span id="error-area" class="hidden mt-1 block rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert">Введіть площу від 10 до 1000 м²</span>
               </p>
 
@@ -392,7 +400,7 @@
             </fieldset>
 
             <p class="flex flex-col gap-1">
-              <span class="text-sm text-muted">Орієнтовна вартість проєкту</span>
+              <span class="text-sm text-light">Орієнтовна вартість проєкту</span>
               <output id="total-price" class="block font-heading text-2xl font-bold text-accent" aria-live="polite">—</output>
             </p>
           </form>
@@ -488,12 +496,14 @@
             </li>
           </ul>
 
-          <!-- Клікабельна пагінація -->
-          <div class="swiper-pagination !bottom-0" aria-label="Пагінація відгуків"></div>
-          <!-- Стрілки навігації -->
-          <button class="swiper-button-prev !text-primary-dark" aria-label="Попередній відгук"></button>
-          <button class="swiper-button-next !text-primary-dark" aria-label="Наступний відгук"></button>
         </div>
+
+        <!-- Панель керування винесена за межі слайдів: стрілки не перекривають відгуки. -->
+        <nav class="mt-8 flex items-center justify-center gap-5" aria-label="Керування каруселлю відгуків">
+          <button class="swiper-button-prev" type="button" aria-label="Попередній відгук"></button>
+          <div class="swiper-pagination" aria-label="Пагінація відгуків"></div>
+          <button class="swiper-button-next" type="button" aria-label="Наступний відгук"></button>
+        </nav>
       </section>
 
       <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" id="gallery" aria-labelledby="gallery-title">

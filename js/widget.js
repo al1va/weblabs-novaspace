@@ -18,8 +18,8 @@
   const ERROR_TEXT = 'Введіть площу від 10 до 1000 м²';
 
   // ---------- DOM-елементи ----------
-  const areaInput = document.getElementById('area');
-  const areaValue = document.getElementById('area-value');
+  const areaRange = document.getElementById('area');        // слайдер
+  const areaNumber = document.getElementById('area-number'); // числове поле
   const typeSelect = document.getElementById('project-type');
   const vizInput = document.getElementById('viz-opt');
   const supervisionInput = document.getElementById('supervision-opt');
@@ -29,13 +29,13 @@
   // Перед роботою перевіряємо, що всі елементи існують.
   // Якщо чогось немає — виводимо попередження і не «падаємо».
   const elements = {
-    'input#area': areaInput,
-    'output#area-value': areaValue,
+    'input#area': areaRange,
+    'input#area-number': areaNumber,
     'select#project-type': typeSelect,
     'checkbox#viz-opt': vizInput,
     'checkbox#supervision-opt': supervisionInput,
     'output#total-price': totalOutput,
-    'p#error-area': areaError
+    'span#error-area': areaError
   };
 
   const missing = Object.keys(elements).filter((name) => !elements[name]);
@@ -59,8 +59,8 @@
   }
 
   function showAreaError() {
-    areaInput.classList.add('border-red-500');
-    areaInput.setAttribute('aria-invalid', 'true');
+    areaNumber.classList.add('border-red-500');
+    areaNumber.setAttribute('aria-invalid', 'true');
 
     areaError.textContent = ERROR_TEXT;
     areaError.classList.remove('hidden');
@@ -70,8 +70,8 @@
   }
 
   function clearAreaError() {
-    areaInput.classList.remove('border-red-500');
-    areaInput.setAttribute('aria-invalid', 'false');
+    areaNumber.classList.remove('border-red-500');
+    areaNumber.setAttribute('aria-invalid', 'false');
 
     areaError.textContent = '';
     areaError.classList.add('hidden');
@@ -85,11 +85,13 @@
   }
 
   // ---------- Розрахунок ----------
+  // Джерело істини для валідації — числове поле.
+  // Слайдер завжди містить останнє валідне значення.
 
   function calculate() {
-    const raw = String(areaInput.value || '').trim();
+    const raw = String(areaNumber.value || '').trim();
 
-    // Порожнє поле (теоретично неможливе для range, але перевіряємо захистово).
+    // Порожнє поле.
     if (raw === '') {
       showAreaError();
       return;
@@ -113,9 +115,9 @@
 
     clearAreaError();
 
-    // Оновлюємо показник значення слайдера та атрибути доступності.
-    areaInput.setAttribute('aria-valuenow', String(area));
-    areaValue.textContent = `${area} м²`;
+    // Синхронізація: числове поле → слайдер.
+    areaRange.value = String(area);
+    areaRange.setAttribute('aria-valuenow', String(area));
 
     const total =
       area * getRate() +
@@ -128,8 +130,23 @@
 
   // ---------- Ініціалізація ----------
 
-  // Миттєвий перерахунок: input для слайдера площі, change для select і checkbox.
-  areaInput.addEventListener('input', calculate);
+  // Слайдер → числове поле → розрахунок.
+  areaRange.addEventListener('input', () => {
+    areaNumber.value = areaRange.value;
+    calculate();
+  });
+
+  // Числове поле → слайдер (усередині calculate) → розрахунок.
+  // Поки користувач друкує, текст поля не переписуємо, щоб не зсувати каретку.
+  areaNumber.addEventListener('input', calculate);
+
+  // Після втрати фокуса нормалізуємо текст поля (наприклад, 50.6 → 51).
+  areaNumber.addEventListener('blur', () => {
+    if (areaNumber.getAttribute('aria-invalid') === 'false') {
+      areaNumber.value = areaRange.value;
+    }
+  });
+
   typeSelect.addEventListener('change', calculate);
   vizInput.addEventListener('change', calculate);
   supervisionInput.addEventListener('change', calculate);
@@ -138,7 +155,7 @@
   calculate();
 
   // Кнопки «Розрахувати» немає — форма не відправляється.
-  const form = areaInput.closest('form');
+  const form = areaRange.closest('form');
   if (form) {
     form.addEventListener('submit', (event) => event.preventDefault());
   }
