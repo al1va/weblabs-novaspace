@@ -5,71 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Nova Space — портфоліо архітектурного бюро та дизайн просторів.">
     <title>Nova Space — архітектурне бюро</title>
-        <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-
-    <script>
-
-      tailwind.config = {
-
-        theme: {
-
-          extend: {
-
-            colors: {
-
-              primary: '#2e8b8b',
-
-              'primary-dark': '#277a7a',
-
-              accent: '#e8a13a',
-
-              secondary: '#b85c72',
-
-              'secondary-dark': '#ad5269',
-
-              dark: '#1b1f1f',
-
-              muted: '#4d5151',
-
-              light: '#f2f2f2',
-
-              black: '#211e1e',
-
-              brown: '#24201c',
-
-              gray: '#b3b4b4',
-
-              white: '#fff'
-
-            },
-
-            fontFamily: {
-
-              heading: ['Montserrat', 'Arial', 'sans-serif'],
-
-              body: ['Inter', 'Segoe UI', 'sans-serif'],
-
-              mono: ['Roboto Mono', 'Courier New', 'monospace']
-
-            }
-
-          }
-
-        }
-
-      };
-
-    </script>
-
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap">
+    <!-- Шрифти завантажуються без блокування рендерингу; noscript — запасний варіант без JS. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Montserrat:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Montserrat:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap"></noscript>
 
-    <!-- Стилі Swiper v11 та Fancybox v5 через jsDelivr CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+    <!-- Tailwind зібраний через CLI (npm run build:css) замість Play CDN. -->
+    <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/style.css">
+    <!-- Стилі Swiper і Fancybox підвантажуються з js/main.js, коли секції наближаються до екрана. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <meta property="og:image" content="https://bolt.new/static/og_default.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
@@ -133,7 +79,12 @@
           <img
             class="h-full min-h-[28rem] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
             src="assets/images/hero.webp"
-            fetchpriority = "high"
+            srcset="assets/images/hero-800.webp 800w, assets/images/hero.webp 1376w"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
             alt="Сучасний архітектурний простір із природним освітленням"
           >
         </figure>
@@ -198,7 +149,7 @@
           <li>
             <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <figure class="flex h-full flex-col">
-                <figure class="mb-6 -mx-6 -mt-6 min-h-56 bg-[url('assets/images/project-1.webp')] bg-cover bg-center" aria-label="Зображення проєкту приватного будинку"></figure>
+                <img class="mb-6 -mx-6 -mt-6 h-56 w-[calc(100%+3rem)] max-w-none object-cover" src="assets/images/project-1.webp" width="800" height="482" alt="Зображення проєкту приватного будинку" loading="lazy" decoding="async">
                 <figcaption class="flex flex-1 flex-col items-start gap-3">
                   <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Житлова архітектура</p>
                   <h3 class="font-heading text-2xl font-bold">Будинок на схилі</h3>
@@ -211,7 +162,7 @@
           <li>
             <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <figure class="flex h-full flex-col">
-                <figure class="mb-6 -mx-6 -mt-6 min-h-56 bg-[url('assets/images/project-2.webp')] bg-cover bg-center" aria-label="Зображення проєкту сучасної квартири"></figure>
+                <img class="mb-6 -mx-6 -mt-6 h-56 w-[calc(100%+3rem)] max-w-none object-cover" src="assets/images/project-2.webp" width="800" height="482" alt="Зображення проєкту сучасної квартири" loading="lazy" decoding="async">
                 <figcaption class="flex flex-1 flex-col items-start gap-3">
                   <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Інтер'єр квартири</p>
                   <h3 class="font-heading text-2xl font-bold">Квартира в центрі</h3>
@@ -224,7 +175,7 @@
           <li>
             <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <figure class="flex h-full flex-col">
-                <figure class="mb-6 -mx-6 -mt-6 min-h-56 bg-[url('assets/images/project-3.webp')] bg-cover bg-center" aria-label="Зображення проєкту офісного простору"></figure>
+                <img class="mb-6 -mx-6 -mt-6 h-56 w-[calc(100%+3rem)] max-w-none object-cover" src="assets/images/project-3.webp" width="800" height="482" alt="Зображення проєкту офісного простору" loading="lazy" decoding="async">
                 <figcaption class="flex flex-1 flex-col items-start gap-3">
                   <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Комерційний простір</p>
                   <h3 class="font-heading text-2xl font-bold">Офіс для команди</h3>
@@ -517,32 +468,32 @@
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <li>
             <a href="assets/images/gallery-1.webp" data-fancybox="gallery" data-caption="Сучасна вітальня з природним освітленням">
-              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-1.webp" alt="Сучасна вітальня з природним освітленням" loading="lazy">
+              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-1-thumb.webp" width="800" height="600" alt="Сучасна вітальня з природним освітленням" loading="lazy">
             </a>
           </li>
           <li>
             <a href="assets/images/gallery-2.webp" data-fancybox="gallery" data-caption="Мінімалістична кухня з дерев'яними акцентами">
-              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-2.webp" alt="Мінімалістична кухня з дерев'яними акцентами" loading="lazy">
+              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-2-thumb.webp" width="800" height="600" alt="Мінімалістична кухня з дерев'яними акцентами" loading="lazy">
             </a>
           </li>
           <li>
             <a href="assets/images/gallery-3.webp" data-fancybox="gallery" data-caption="Спальня в нейтральних тонах із теплою підсвіткою">
-              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-3.webp" alt="Спальня в нейтральних тонах" loading="lazy">
+              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-3-thumb.webp" width="800" height="600" alt="Спальня в нейтральних тонах" loading="lazy">
             </a>
           </li>
           <li>
             <a href="assets/images/gallery-4.webp" data-fancybox="gallery" data-caption="Офісне приміщення з відкритим плануванням">
-              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-4.webp" alt="Офісне приміщення з відкритим плануванням" loading="lazy">
+              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-4-thumb.webp" width="800" height="600" alt="Офісне приміщення з відкритим плануванням" loading="lazy">
             </a>
           </li>
           <li>
             <a href="assets/images/gallery-5.webp" data-fancybox="gallery" data-caption="Архітектурний фасад із бетоном і склом">
-              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-5.webp" alt="Архітектурний фасад із бетоном і склом" loading="lazy">
+              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-5-thumb.webp" width="800" height="600" alt="Архітектурний фасад із бетоном і склом" loading="lazy">
             </a>
           </li>
           <li>
             <a href="assets/images/gallery-6.webp" data-fancybox="gallery" data-caption="Ландшафт двору з терасою та зеленню">
-              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-6.webp" alt="Ландшафт двору з терасою та зеленню" loading="lazy">
+              <img class="h-64 w-full cursor-zoom-in rounded-md object-cover transition duration-300 hover:opacity-90" src="assets/images/gallery-6-thumb.webp" width="800" height="600" alt="Ландшафт двору з терасою та зеленню" loading="lazy">
             </a>
           </li>
         </ul>
@@ -745,10 +696,8 @@
   </div>
   <script src="js/validation.js" defer></script>
 
-  <!-- Бібліотеки через jsDelivr CDN: Typed.js 2.0.12, Swiper v11, Fancybox v5 -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/dist/typed.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <!-- Typed.js через jsDelivr CDN. Swiper v11 і Fancybox v5 підвантажуються ліниво з js/main.js. -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/dist/typed.umd.js" defer></script>
   <!-- Ініціалізація інтерактивних елементів у окремому файлі -->
   <script src="js/main.js" defer></script>
   <script src="js/widget.js" defer></script>

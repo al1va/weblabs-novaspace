@@ -1,5 +1,51 @@
 // Ініціалізація всіх інтерактивних елементів після завантаження DOM.
-// Бібліотеки (Typed.js, Swiper, Fancybox) підключаються через CDN у index.html.
+// Typed.js підключається через CDN у index.html (defer).
+// Swiper і Fancybox (JS + CSS) підвантажуються ліниво — лише коли відповідна секція
+// наближається до області перегляду. Це прибирає їх із критичного шляху завантаження.
+const SWIPER_CSS = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+const SWIPER_JS = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+const FANCYBOX_CSS = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css';
+const FANCYBOX_JS = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js';
+
+// Помилка стилів не блокує ініціалізацію бібліотеки, тому resolve в обох випадках.
+function loadCss(href) {
+  return new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.onload = resolve;
+    link.onerror = resolve;
+    document.head.appendChild(link);
+  });
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.body.appendChild(script);
+  });
+}
+
+// Викликає callback один раз, коли елемент опиняється в межах ~400px від екрана.
+// Без підтримки IntersectionObserver — викликає одразу.
+function whenNearViewport(el, callback) {
+  if (!el) return;
+  if (!('IntersectionObserver' in window)) {
+    callback();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      callback();
+    }
+  }, { rootMargin: '400px 0px' });
+  observer.observe(el);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1) Hero-секція: ефект друку Typed.js — 3 слогани, loop.
   if (window.Typed && document.getElementById('typed-slogans')) {
@@ -16,7 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 2) Карусель відгуків Swiper v11 — autoplay 3500 мс, pauseOnMouseEnter, breakpoints.
-  if (window.Swiper && document.querySelector('.reviews-swiper')) {
+  whenNearViewport(document.getElementById('reviews'), () => {
+    Promise.all([loadCss(SWIPER_CSS), loadScript(SWIPER_JS)]).then(initSwiper).catch(() => {});
+  });
+
+  function initSwiper() {
+    if (!window.Swiper || !document.querySelector('.reviews-swiper')) return;
     new Swiper('.reviews-swiper', {
       loop: true,
       slidesPerView: 1,
@@ -43,7 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 3) Галерея Fancybox v5 — перехід fade, зум до 3x.
-  if (window.Fancybox) {
+  whenNearViewport(document.getElementById('gallery'), () => {
+    Promise.all([loadCss(FANCYBOX_CSS), loadScript(FANCYBOX_JS)]).then(initFancybox).catch(() => {});
+  });
+
+  function initFancybox() {
+    if (!window.Fancybox) return;
     Fancybox.bind('[data-fancybox="gallery"]', {
       animated: true,
       showClass: 'fancybox-fade',
