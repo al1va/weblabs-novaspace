@@ -159,6 +159,8 @@
   -webkit-appearance: none;
   width: 24px;
   height: 24px;
+  /* Центрування бігунка на доріжці у WebKit/Blink: (8px доріжка − 24px бігунок) / 2. */
+  margin-top: -8px;
   background: var(--color-primary);
   border-radius: 50%;
   cursor: pointer;
