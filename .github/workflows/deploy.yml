@@ -1,0 +1,55 @@
+name: Deploy to Vercel (production)
+
+on:
+  push:
+    branches: [main]
+
+# Only one production deploy at a time; a newer push cancels the older run.
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Builds Tailwind CSS only if package.json defines a "build:css" script.
+      # "build" (vite build) is intentionally not used: the site is served as static files.
+      # `set -e` (default for bash steps) makes the job fail if install or build fails.
+      - name: Install dependencies and build Tailwind CSS
+        shell: bash
+        run: |
+          if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.['build:css'] ? 0 : 1)"; then
+            if [ -f package-lock.json ]; then npm ci; else npm install; fi
+            npm run build:css
+            test -s css/tailwind.css
+          else
+            echo "No build:css script found - using committed css/tailwind.css"
+          fi
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel environment (production)
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build project artifacts
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy to Vercel (production)
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
