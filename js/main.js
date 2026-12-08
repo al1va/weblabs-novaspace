@@ -84,6 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
         nextEl: '.swiper-button-next',
         prevEl: '.swiper-button-prev'
       },
+      // Слайди — це <li> у <ul>: зберігаємо семантику списку замість типової role="group".
+      a11y: {
+        slideRole: 'listitem'
+      },
       // Точки переривання: 320 → 1 слайд, 768 → 2, 1024 → 3.
       breakpoints: {
         320: { slidesPerView: 1 },

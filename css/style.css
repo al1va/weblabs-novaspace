@@ -124,8 +124,15 @@
   width: auto;
 }
 
+/* Зона натискання 24×24 px (WCAG 2.5.8): видима крапка лишається 8 px,
+   решту займає прозорий padding, бо фон обрізається до content-box. */
 #reviews .swiper-pagination .swiper-pagination-bullet {
+  box-sizing: content-box;
+  width: 8px;
+  height: 8px;
+  padding: 8px;
   background: var(--color-primary-accessible);
+  background-clip: content-box;
 }
 
 /* --- Калькулятор площі: інтерактивний слайдер --- */
