@@ -1,3 +1,14 @@
+/* Запасний шрифт для заголовків: Arial, підігнаний під метрики Montserrat (size-adjust тощо),
+   щоб заголовки не змінювали висоту, коли довантажиться Montserrat (менше CLS). Значення підібрані вимірюванням. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial");
+  size-adjust: 116%;
+  ascent-override: 80%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Brand and surface colors. */
   --color-primary: #2e8b8b;
@@ -18,7 +29,7 @@
   --color-primary-light: #5ec2c2;
 
 
-  --font-heading: "Montserrat", "Arial", sans-serif;
+  --font-heading: "Montserrat", "Montserrat Fallback", "Arial", sans-serif;
   --font-body: "Inter", "Segoe UI", sans-serif;
   --font-mono: "Roboto Mono", "Courier New", monospace;
 
@@ -216,4 +227,40 @@
 
 .dark #reviews .swiper-pagination .swiper-pagination-bullet {
   background: var(--color-primary-light);
+}
+
+/* Вбудовані iframe (відео, карта) отримують фокус із клавіатури — показуємо такий самий індикатор.
+   .iframe-focused ставить js/main.js на обгортку, коли фокус усередині iframe. */
+iframe:focus,
+iframe:focus-visible,
+.iframe-focused {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* --- Місце під картки з data.json (js/content.js) ---
+   Поки список завантажується (aria-busy="true" стоїть у HTML), резервуємо приблизну висоту готових карток,
+   щоб футер і секції нижче не «стрибали» (CLS). Клас .js ставить inline-скрипт у <head>:
+   без JavaScript порожнє місце не резервується. Значення виміряні на 375/640/768/1024/1280 px. */
+.js [data-content="projects"][data-view="card"][aria-busy="true"] { min-height: 1150px; }
+.js [data-content="articles"][data-view="card"][aria-busy="true"] { min-height: 750px; }
+.js [data-content="projects"][data-view="full"][aria-busy="true"] { min-height: 2700px; }
+.js [data-content="articles"][data-view="full"][aria-busy="true"] { min-height: 2400px; }
+
+@media (min-width: 640px) {
+  .js [data-content="articles"][data-view="card"][aria-busy="true"] { min-height: 550px; }
+  .js [data-content="projects"][data-view="full"][aria-busy="true"] { min-height: 2290px; }
+  .js [data-content="articles"][data-view="full"][aria-busy="true"] { min-height: 1530px; }
+}
+
+@media (min-width: 768px) {
+  .js [data-content="projects"][data-view="card"][aria-busy="true"] { min-height: 760px; }
+  .js [data-content="articles"][data-view="card"][aria-busy="true"] { min-height: 300px; }
+}
+
+@media (min-width: 1024px) {
+  .js [data-content="projects"][data-view="card"][aria-busy="true"] { min-height: 370px; }
+  .js [data-content="articles"][data-view="card"][aria-busy="true"] { min-height: 248px; }
+  .js [data-content="projects"][data-view="full"][aria-busy="true"] { min-height: 1490px; }
+  .js [data-content="articles"][data-view="full"][aria-busy="true"] { min-height: 1470px; }
 }

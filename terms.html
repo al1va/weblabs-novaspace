@@ -16,6 +16,7 @@
          Пріоритет: вибір у localStorage → системна тема. Логіка кнопки — js/theme.js. -->
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         var dark;
         try { dark = localStorage.getItem('theme'); } catch (e) { dark = null; }
         dark = dark ? dark === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -51,12 +52,12 @@
 
       <nav class="order-3 w-full lg:order-none lg:flex-1" aria-label="Головна навігація">
         <ul class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="index.html#about">Про нас</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="services.html">Послуги</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="index.html#gallery">Галерея</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="index.html#process">Процес</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="blog.html">Блог</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="index.html#about">Про нас</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="services.html">Послуги</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="index.html#gallery">Галерея</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="index.html#process">Процес</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="blog.html">Блог</a></li>
         </ul>
       </nav>
 
@@ -136,12 +137,12 @@
         <h2 class="mb-4 font-heading text-base font-bold">Навігація</h2>
 
         <ul class="grid gap-2 text-muted dark:text-gray">
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="index.html#about">Про нас</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="services.html">Послуги</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="index.html#gallery">Галерея</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="blog.html">Блог</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="index.html#contact">Контакти</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="index.html#about">Про нас</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="services.html">Послуги</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="index.html#gallery">Галерея</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="blog.html">Блог</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="index.html#contact">Контакти</a></li>
         </ul>
       </nav>
 
@@ -150,17 +151,17 @@
 
         <ul class="grid gap-2 text-muted dark:text-gray">
           <li>
-            <a class="hover:text-primary-dark dark:hover:text-primary-light" href="https://www.instagram.com/" rel="noreferrer">
+            <a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="https://www.instagram.com/" rel="noreferrer">
               Instagram
             </a>
           </li>
           <li>
-            <a class="hover:text-primary-dark dark:hover:text-primary-light" href="https://www.facebook.com/" rel="noreferrer">
+            <a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="https://www.facebook.com/" rel="noreferrer">
               Facebook
             </a>
           </li>
           <li>
-            <a class="hover:text-primary-dark dark:hover:text-primary-light" href="https://www.pinterest.com/" rel="noreferrer">
+            <a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="https://www.pinterest.com/" rel="noreferrer">
               Pinterest
             </a>
           </li>
@@ -170,8 +171,8 @@
       <section aria-labelledby="legal-title">
         <h2 class="mb-4 font-heading text-base font-bold" id="legal-title">Правова інформація</h2>
         <p class="text-muted dark:text-gray"><small>&copy; 2026 Nova Space. Усі права захищені.</small></p>
-        <a class="mt-2 block text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="privacy.html">Політика конфіденційності</a>
-        <a class="mt-2 block text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="terms.html" aria-current="page">Умови використання</a>
+        <a class="mt-2 block py-0.5 text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="privacy.html">Політика конфіденційності</a>
+        <a class="mt-2 block py-0.5 text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="terms.html" aria-current="page">Умови використання</a>
       </section>
     </footer>
     <!-- Перемикач теми -->

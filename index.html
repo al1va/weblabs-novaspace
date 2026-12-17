@@ -17,6 +17,7 @@
          Пріоритет: вибір у localStorage → системна тема. Логіка кнопки — js/theme.js. -->
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         var dark;
         try { dark = localStorage.getItem('theme'); } catch (e) { dark = null; }
         dark = dark ? dark === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -67,12 +68,12 @@
 
       <nav class="order-3 w-full lg:order-none lg:flex-1" aria-label="Головна навігація">
         <ul class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="#about">Про нас</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="services.html">Послуги</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="#gallery">Галерея</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="#process">Процес</a></li>
-          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="blog.html">Блог</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="#about">Про нас</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="services.html">Послуги</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="#gallery">Галерея</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="#process">Процес</a></li>
+          <li><a class="inline-block py-0.5 transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent dark:hover:text-primary-light" href="blog.html">Блог</a></li>
         </ul>
       </nav>
 
@@ -176,7 +177,7 @@
         </header>
 
         <!-- Картки виводить js/content.js із data.json (fetch). Без JS — повідомлення нижче. -->
-        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="all-projects" data-content="projects" data-view="card"></ul>
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="all-projects" data-content="projects" data-view="card" aria-busy="true"></ul>
         <noscript><p class="text-muted dark:text-gray">Щоб побачити проєкти, увімкніть JavaScript.</p></noscript>
       </section>
 
@@ -438,7 +439,7 @@
         </header>
 
         <!-- Картки виводить js/content.js із data.json (fetch). Без JS — повідомлення нижче. -->
-        <ul class="grid gap-6 md:grid-cols-3" id="all-articles" data-content="articles" data-view="card"></ul>
+        <ul class="grid gap-6 md:grid-cols-3" id="all-articles" data-content="articles" data-view="card" aria-busy="true"></ul>
         <noscript><p class="text-muted dark:text-gray">Щоб побачити статті, увімкніть JavaScript.</p></noscript>
       </section>
 
@@ -457,40 +458,40 @@
               </a>
             </address>
 
-            <form id="feedbackForm" novalidate class="mt-8 grid gap-4 sm:grid-cols-1 md:grid-cols-2 md:gap-6">
-              <div class="col-span-1 md:col-span-1">
+            <form id="feedbackForm" novalidate class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+              <div>
                 <label class="mb-1 block font-bold text-white" for="contact-name">Ім'я</label>
                 <input class="min-h-11 w-full rounded-sm border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent transition-colors" id="contact-name" name="name" type="text" autocomplete="name" minlength="2" required aria-describedby="nameError" aria-invalid="false">
                 <p id="nameError" class="hidden mt-1 rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert"></p>
               </div>
 
-              <div class="col-span-1 md:col-span-1">
+              <div>
                 <label class="mb-1 block font-bold text-white" for="contact-email">Email</label>
                 <input class="min-h-11 w-full rounded-sm border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent transition-colors" id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="emailError" aria-invalid="false">
                 <p id="emailError" class="hidden mt-1 rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert"></p>
               </div>
 
-              <div class="col-span-1 md:col-span-1">
+              <div>
                 <label class="mb-1 block font-bold text-white" for="contact-phone">Телефон</label>
                 <input class="min-h-11 w-full rounded-sm border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent transition-colors" id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="+380501234567" required aria-describedby="phoneError" aria-invalid="false">
                 <p id="phoneError" class="hidden mt-1 rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert"></p>
               </div>
 
-              <div class="col-span-2 md:col-span-2">
+              <div class="md:col-span-2">
                 <label class="mb-1 block font-bold text-white" for="contact-message">Коротке повідомлення</label>
                 <textarea class="min-h-32 w-full rounded-sm border border-gray bg-white px-3 py-2 text-dark focus:outline-none focus:ring-4 focus:ring-accent transition-colors" id="contact-message" name="message" rows="4" minlength="10" required aria-describedby="messageError" aria-invalid="false"></textarea>
                 <p id="messageError" class="hidden mt-1 rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert"></p>
               </div>
 
-              <div class="col-span-2 md:col-span-2 flex items-start gap-2">
+              <div class="md:col-span-2 flex flex-wrap items-start gap-2">
                 <input class="mt-0.5 h-4 w-4 rounded border-gray text-accent focus:ring-accent" id="agreement" name="agreement" type="checkbox" aria-describedby="agreementError" aria-invalid="false">
-                <label class="text-sm text-white leading-relaxed" for="agreement">
+                <label class="min-w-0 flex-1 text-sm leading-relaxed text-white" for="agreement">
                   Я даю згоду на обробку персональних даних <a class="font-bold text-white underline underline-offset-2 hover:text-dark" href="privacy.html">Політика конфіденційності</a>
                 </label>
-                <p id="agreementError" class="hidden mt-1 rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert"></p>
+                <p id="agreementError" class="hidden mt-1 w-full rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert"></p>
               </div>
 
-              <div class="col-span-2 md:col-span-2">
+              <div class="md:col-span-2">
                 <button id="feedbackSubmit" class="w-full min-h-11 rounded-full bg-accent px-5 py-3 font-bold text-dark transition-colors hover:bg-white focus:outline-none focus:ring-4 focus:ring-accent focus:ring-offset-2 focus:ring-offset-primary-dark" type="submit">Обговорити проєкт</button>
               </div>
             </form>
@@ -532,12 +533,12 @@
         <h2 class="mb-4 font-heading text-base font-bold">Навігація</h2>
 
         <ul class="grid gap-2 text-muted dark:text-gray">
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="#about">Про нас</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="services.html">Послуги</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="#gallery">Галерея</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="blog.html">Блог</a></li>
-          <li><a class="hover:text-primary-dark dark:hover:text-primary-light" href="#contact">Контакти</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="#about">Про нас</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="projects.html">Проєкти</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="services.html">Послуги</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="#gallery">Галерея</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="blog.html">Блог</a></li>
+          <li><a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="#contact">Контакти</a></li>
         </ul>
       </nav>
 
@@ -546,17 +547,17 @@
 
         <ul class="grid gap-2 text-muted dark:text-gray">
           <li>
-            <a class="hover:text-primary-dark dark:hover:text-primary-light" href="https://www.instagram.com/" rel="noreferrer">
+            <a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="https://www.instagram.com/" rel="noreferrer">
               Instagram
             </a>
           </li>
           <li>
-            <a class="hover:text-primary-dark dark:hover:text-primary-light" href="https://www.facebook.com/" rel="noreferrer">
+            <a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="https://www.facebook.com/" rel="noreferrer">
               Facebook
             </a>
           </li>
           <li>
-            <a class="hover:text-primary-dark dark:hover:text-primary-light" href="https://www.pinterest.com/" rel="noreferrer">
+            <a class="inline-block py-0.5 hover:text-primary-dark dark:hover:text-primary-light" href="https://www.pinterest.com/" rel="noreferrer">
               Pinterest
             </a>
           </li>
@@ -566,8 +567,8 @@
       <section aria-labelledby="legal-title">
         <h2 class="mb-4 font-heading text-base font-bold" id="legal-title">Правова інформація</h2>
         <p class="text-muted dark:text-gray"><small>&copy; 2026 Nova Space. Усі права захищені.</small></p>
-        <a class="mt-2 block text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="privacy.html">Політика конфіденційності</a>
-        <a class="mt-2 block text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="terms.html">Умови використання</a>
+        <a class="mt-2 block py-0.5 text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="privacy.html">Політика конфіденційності</a>
+        <a class="mt-2 block py-0.5 text-muted hover:text-primary-dark dark:text-gray dark:hover:text-primary-light" href="terms.html">Умови використання</a>
       </section>
     </footer>
   <div id="successModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60" role="dialog" aria-modal="true" aria-labelledby="successModalTitle" aria-describedby="successModalDescription" tabindex="-1">
@@ -580,7 +581,7 @@
   <script src="js/validation.js" defer></script>
 
   <!-- Typed.js через jsDelivr CDN. Swiper v11 і Fancybox v5 підвантажуються ліниво з js/main.js. -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/dist/typed.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
   <!-- Ініціалізація інтерактивних елементів у окремому файлі -->
   <script src="js/main.js" defer></script>
   <!-- Проєкти та статті з data.json -->

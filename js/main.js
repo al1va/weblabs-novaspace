@@ -46,6 +46,28 @@ function whenNearViewport(el, callback) {
   observer.observe(el);
 }
 
+// Коли фокус переходить усередину iframe (відео, карта), сам iframe у цьому документі не отримує :focus,
+// тому CSS не може показати індикатор. Підсвічуємо обгортку iframe, поки фокус усередині нього.
+function trackIframeFocus() {
+  const clear = () => {
+    document.querySelectorAll('.iframe-focused').forEach((el) => el.classList.remove('iframe-focused'));
+  };
+
+  // blur вікна спрацьовує, коли фокус іде в iframe; activeElement оновлюється в наступному такті.
+  window.addEventListener('blur', () => {
+    setTimeout(() => {
+      clear();
+      const active = document.activeElement;
+      if (active && active.tagName === 'IFRAME' && active.parentElement) {
+        active.parentElement.classList.add('iframe-focused');
+      }
+    });
+  });
+  window.addEventListener('focus', clear);
+}
+
+trackIframeFocus();
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1) Hero-секція: ефект друку Typed.js — 3 слогани, loop.
   if (window.Typed && document.getElementById('typed-slogans')) {

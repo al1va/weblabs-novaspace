@@ -189,7 +189,9 @@
 
   function showLoading({ list, status, type }) {
     list.setAttribute('aria-busy', 'true');
-    status.replaceChildren(el('p', 'text-muted dark:text-gray', MESSAGES[type].loading));
+    // Текст лише для скринрідерів: місце під картки вже зарезервоване в css/style.css,
+    // а видимий рядок, що з'являється й зникає, зсував би сторінку.
+    status.replaceChildren(el('p', 'sr-only', MESSAGES[type].loading));
   }
 
   function showError({ list, status, type }) {

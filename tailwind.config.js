@@ -27,7 +27,7 @@ export default {
         'secondary-light': '#e891a6'  // дати й статистика замість secondary-dark
       },
       fontFamily: {
-        heading: ['Montserrat', 'Arial', 'sans-serif'],
+        heading: ['Montserrat', '"Montserrat Fallback"', 'Arial', 'sans-serif'],
         body: ['Inter', 'Segoe UI', 'sans-serif'],
         mono: ['Roboto Mono', 'Courier New', 'monospace']
       }

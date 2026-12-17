@@ -209,8 +209,15 @@
   // ---------- Динамічна валідація ----------
 
   fields.forEach(({ input }) => {
-    input.addEventListener('blur', () => {
+    input.addEventListener('blur', (e) => {
       touched.add(input);
+
+      // Фокус іде на кнопку відправки: не перевіряємо тут, бо поява/зникнення помилки
+      // зсуває кнопку між mousedown і mouseup — і клік губиться. Обробник submit усе одно перевірить поле.
+      if (e.relatedTarget === submitBtn) {
+        return;
+      }
+
       checkField(input);
     });
 
@@ -228,6 +235,10 @@
 
     let isValid = true;
     let firstInvalid = null;
+
+    // Після спроби відправки всі поля вважаються «торкнутими»: помилка зникає одразу,
+    // щойно користувач виправив поле, а не лише після втрати фокуса.
+    fields.forEach(({ input }) => touched.add(input));
 
     // Перевіряємо усі поля, а не зупиняємося на першій помилці.
     fields.forEach(({ input, error }) => {
