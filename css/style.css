@@ -12,6 +12,10 @@
   --color-light: #f2f2f2;
   --color-gray: #b3b4b4;
   --color-white: #fff;
+  /* Темна тема (ті самі значення, що в tailwind.config.js). */
+  --color-night: #121515;
+  --color-night-card: #1e2323;
+  --color-primary-light: #5ec2c2;
 
 
   --font-heading: "Montserrat", "Arial", sans-serif;
@@ -184,4 +188,32 @@
 #area:focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* --- Темна тема: клас .dark на <html> (inline-скрипт у <head> + js/theme.js) --- */
+/* Темні системні елементи: смуги прокрутки, випадні списки, чекбокси. */
+.dark {
+  color-scheme: dark;
+}
+
+.dark #process > ol li::before {
+  color: var(--color-primary-light);
+}
+
+.dark #reviews .swiper-button-prev,
+.dark #reviews .swiper-button-next {
+  border-color: var(--color-gray);
+  background: var(--color-night-card);
+  color: var(--color-primary-light);
+}
+
+.dark #reviews .swiper-button-prev:hover,
+.dark #reviews .swiper-button-next:hover {
+  border-color: var(--color-primary-light);
+  background: var(--color-primary-light);
+  color: var(--color-night);
+}
+
+.dark #reviews .swiper-pagination .swiper-pagination-bullet {
+  background: var(--color-primary-light);
 }

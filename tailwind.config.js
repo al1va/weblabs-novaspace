@@ -3,6 +3,8 @@
 export default {
   // Усі HTML-сторінки в корені: index, projects, services, blog, privacy, terms.
   content: ['./*.html', './js/**/*.js'],
+  // Темна тема вмикається класом .dark на <html> (див. js/theme.js і inline-скрипт у <head>).
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -17,7 +19,12 @@ export default {
         black: '#211e1e',
         brown: '#24201c',
         gray: '#b3b4b4',
-        white: '#fff'
+        white: '#fff',
+        // Кольори темної теми (контраст перевірено: усі пари тексту ≥ 6.8:1).
+        night: '#121515',          // фон сторінки
+        'night-card': '#1e2323',   // фон карток
+        'primary-light': '#5ec2c2',   // посилання й акценти замість primary-dark
+        'secondary-light': '#e891a6'  // дати й статистика замість secondary-dark
       },
       fontFamily: {
         heading: ['Montserrat', 'Arial', 'sans-serif'],
