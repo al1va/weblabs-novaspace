@@ -61,57 +61,58 @@
 
     <main id="main-content">
       <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" aria-labelledby="services-title">
-        <header class="mb-12 flex flex-col items-start gap-3">
+        <header class="mb-12 flex flex-col items-start gap-3 pt-8 md:pt-12">
           <p class="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark">Що ми робимо</p>
           <h1 class="font-heading text-5xl font-bold leading-tight tracking-tight text-black md:text-7xl" id="services-title">Послуги для вашого простору</h1>
           <p class="max-w-2xl text-lg text-muted">Беремо на себе окремий етап або весь шлях — від першого ескізу до останньої лампи. Нижче можна розрахувати орієнтовну вартість проєктування.</p>
         </header>
 
-        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <!-- auto-rows-fr: усі рядки сітки однакової висоти, тож картки вирівнюються за найвищою. -->
+        <ul class="grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <li class="flex">
+            <article class="flex w-full flex-col rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <h2 class="font-heading text-2xl font-bold">Архітектурне проєктування</h2>
               <p class="mt-4 text-muted">Створюємо архітектурні рішення від концепції до реалізації: ескізний проєкт, робоча документація, погодження.</p>
             </article>
           </li>
 
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <li class="flex">
+            <article class="flex w-full flex-col rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <h2 class="font-heading text-2xl font-bold">Дизайн інтер'єру</h2>
               <p class="mt-4 text-muted">Проєктуємо функціональні та виразні інтер'єри для життя і роботи: планування, освітлення, матеріали, меблі.</p>
             </article>
           </li>
 
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <li class="flex">
+            <article class="flex w-full flex-col rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <h2 class="font-heading text-2xl font-bold">Авторський нагляд</h2>
               <p class="mt-4 text-muted">Супроводжуємо будівництво, щоб задум залишався незмінним: виїзди на об'єкт, контроль відповідності проєкту.</p>
             </article>
           </li>
 
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <li class="flex">
+            <article class="flex w-full flex-col rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <h2 class="font-heading text-2xl font-bold">Ландшафтний дизайн</h2>
               <p class="mt-4 text-muted">Проєктуємо зовнішні простори, що продовжують архітектуру: тераси, доріжки, озеленення, освітлення саду.</p>
             </article>
           </li>
 
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <li class="flex">
+            <article class="flex w-full flex-col rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <h2 class="font-heading text-2xl font-bold">Комплектація проєкту</h2>
               <p class="mt-4 text-muted">Підбираємо матеріали, меблі та освітлення під єдину концепцію і координуємо постачання.</p>
             </article>
           </li>
 
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <li class="flex">
+            <article class="flex w-full flex-col rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <h2 class="font-heading text-2xl font-bold">Реконструкція</h2>
               <p class="mt-4 text-muted">Оновлюємо наявні простори, зберігаючи їхню цінність і характер: обстеження, перепланування, реставрація.</p>
             </article>
           </li>
         </ul>
 
-        <!-- Калькулятор: та сама розмітка й id, що на головній, — його обслуговує js/widget.js. -->
+        <!-- Калькулятор вартості (на головній — кнопка-посилання services.html#calculator). Обслуговує js/widget.js. -->
         <aside class="mt-16 max-w-2xl rounded-md bg-brown p-6 md:p-12" id="calculator" aria-labelledby="calculator-title">
           <h2 class="font-heading text-2xl font-bold text-white" id="calculator-title">Розрахувати орієнтовну вартість</h2>
 

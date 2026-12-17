@@ -292,80 +292,10 @@
           </li>
         </ol>
 
-        <aside class="mt-16 max-w-2xl rounded-md bg-brown p-6 md:p-12" aria-labelledby="calculator-title">
-          <h3 class="font-heading text-2xl font-bold text-white" id="calculator-title">Розрахувати орієнтовну вартість</h3>
-
-          <form class="mt-6 grid gap-6 md:grid-cols-2 md:gap-8" novalidate>
-            <fieldset class="grid gap-4 md:col-span-2">
-              <legend class="mb-2 font-bold text-white">Параметри проєкту</legend>
-
-              <p>
-                <label class="mb-1 block font-bold text-white" for="area">
-                  Площа об'єкта, м²
-                </label>
-                <span class="mt-1 flex items-center gap-3">
-                  <input
-                    id="area"
-                    name="area"
-                    type="range"
-                    min="10"
-                    max="1000"
-                    step="1"
-                    value="10"
-                    class="block h-11 min-w-0 flex-1 appearance-none cursor-pointer bg-white rounded-lg border border-gray focus:outline-none focus:ring-4 focus:ring-accent"
-                    aria-valuemin="10"
-                    aria-valuemax="1000"
-                    aria-valuenow="10"
-                  >
-                  <label class="sr-only" for="area-number">Площа об'єкта, м² — введення числом</label>
-                  <input
-                    id="area-number"
-                    name="area-number"
-                    type="number"
-                    min="10"
-                    max="1000"
-                    step="1"
-                    value="10"
-                    inputmode="numeric"
-                    class="h-11 w-24 shrink-0 rounded-lg border border-gray bg-white px-3 text-center font-mono text-dark focus:outline-none focus:ring-4 focus:ring-accent"
-                    aria-invalid="false"
-                    aria-describedby="error-area"
-                  >
-                </span>
-                <span id="error-area" class="hidden mt-1 block rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert">Введіть площу від 10 до 1000 м²</span>
-              </p>
-
-              <p>
-                <label class="mb-1 block font-bold text-white" for="project-type">Тип проєкту</label>
-                <select
-                  id="project-type"
-                  name="project-type"
-                  class="block h-11 w-full rounded-xl border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent"
-                >
-                  <option value="apartment">Квартира — 400 грн/м²</option>
-                  <option value="house">Приватний будинок — 500 грн/м²</option>
-                  <option value="commercial">Комерційний об'єкт (бізнес) — 600 грн/м²</option>
-                </select>
-              </p>
-
-              <p class="flex flex-col gap-3">
-                <label class="flex items-center gap-2 text-white" for="viz-opt">
-                  <input type="checkbox" id="viz-opt" name="viz-opt" class="rounded text-accent focus:ring-accent">
-                  <span>3D-візуалізація (+5 000 грн)</span>
-                </label>
-                <label class="flex items-center gap-2 text-white" for="supervision-opt">
-                  <input type="checkbox" id="supervision-opt" name="supervision-opt" class="rounded text-accent focus:ring-accent">
-                  <span>Авторський нагляд (+8 000 грн)</span>
-                </label>
-              </p>
-            </fieldset>
-
-            <p class="flex flex-col gap-1">
-              <span class="text-sm text-light">Орієнтовна вартість проєкту</span>
-              <output id="total-price" class="block font-heading text-2xl font-bold text-accent" aria-live="polite">—</output>
-            </p>
-          </form>
-        </aside>
+        <!-- Калькулятор винесено на сторінку послуг; тут лише заклик перейти до нього. -->
+        <p class="mt-16">
+          <a class="inline-block rounded-full bg-primary-dark px-5 py-3 font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent" href="services.html#calculator">Розрахувати вартість</a>
+        </p>
       </section>
 
       <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" id="reviews" aria-labelledby="reviews-title">
@@ -710,6 +640,5 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/dist/typed.umd.js" defer></script>
   <!-- Ініціалізація інтерактивних елементів у окремому файлі -->
   <script src="js/main.js" defer></script>
-  <script src="js/widget.js" defer></script>
   </body>
 </html>
