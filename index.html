@@ -292,10 +292,16 @@
           </li>
         </ol>
 
-        <!-- Калькулятор винесено на сторінку послуг; тут лише заклик перейти до нього. -->
-        <p class="mt-16">
-          <a class="inline-block rounded-full bg-primary-dark px-5 py-3 font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent" href="services.html#calculator">Розрахувати вартість</a>
-        </p>
+        <!-- Блок-заклик до калькулятора (сам калькулятор — на services.html#calculator).
+             Мобільна версія: усе по центру, кнопка на всю ширину; від md — текст ліворуч, кнопка праворуч.
+             Фокус: кільце accent з відступом кольору фону, щоб воно не зливалося з кнопкою. -->
+        <aside class="mt-16 flex flex-col items-center gap-6 rounded-md bg-brown p-6 text-center md:flex-row md:justify-between md:gap-12 md:p-12 md:text-left" aria-labelledby="cost-cta-title">
+          <div>
+            <h3 class="font-heading text-2xl font-bold text-white md:text-3xl" id="cost-cta-title">Скільки коштуватиме ваш проєкт?</h3>
+            <p class="mt-2 text-light">Вкажіть площу й тип об'єкта — калькулятор одразу покаже орієнтовну вартість.</p>
+          </div>
+          <a class="block w-full rounded-full bg-accent px-5 py-3 text-center font-bold text-dark transition-colors hover:bg-white focus:outline-none focus:ring-4 focus:ring-accent focus:ring-offset-2 focus:ring-offset-brown md:w-auto md:shrink-0" href="services.html#calculator">Перейти до калькулятора</a>
+        </aside>
       </section>
 
       <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" id="reviews" aria-labelledby="reviews-title">

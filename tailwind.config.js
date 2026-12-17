@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 // Конфігурація перенесена з inline-скрипта Tailwind Play CDN без змін.
 export default {
-  content: ['./index.html', './js/**/*.js'],
+  // Усі HTML-сторінки в корені: index, projects, services, blog, privacy, terms.
+  content: ['./*.html', './js/**/*.js'],
   theme: {
     extend: {
       colors: {
