@@ -3,10 +3,13 @@ name: Deploy to Vercel (production)
 on:
   push:
     branches: [main]
+  # Pull requests into main run the checks only (the deploy job is skipped).
+  pull_request:
+    branches: [main]
 
-# Only one production deploy at a time; a newer push cancels the older run.
+# Only one run per ref at a time; a newer push cancels the older run.
 concurrency:
-  group: vercel-production
+  group: vercel-production-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -14,7 +17,8 @@ env:
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
 jobs:
-  deploy:
+  # Pre-deploy checks. If any step fails, the job fails and "deploy" never starts.
+  check:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,10 +27,44 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # html-validate with the "standard" preset (.htmlvalidate.json) on every *.html page.
+      - name: Validate HTML
+        run: npm run check:html
+
+      # Parses js/*.js and inline <script> blocks without executing them (scripts/check-js.mjs).
+      - name: Check JavaScript syntax
+        run: npm run check:js
+
+      # Local files in href/src/srcset exist, #anchors exist on target pages (incl. ids from data.json),
+      # data.json is valid, no duplicate ids (scripts/check-links.mjs).
+      - name: Check internal links
+        run: npm run check:links
+
+  deploy:
+    # Runs only after all checks pass, and only for pushes to main (not for pull requests).
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       # Builds Tailwind CSS only if package.json defines a "build:css" script.
       # "build" (vite build) is intentionally not used: the site is served as static files.

@@ -39,6 +39,18 @@
     <meta property="og:image:alt" content="Сучасний архітектурний простір із природним освітленням">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://weblabs-novaspace.vercel.app/assets/images/hero.webp">
+    <!-- Vercel Web Analytics для статичного HTML (без npm-пакета).
+         window.va — черга подій до завантаження скрипта. Сам скрипт підвантажується лише на *.vercel.app:
+         локально й на дзеркалах (Netlify, GitHub Pages) маршруту /_vercel/insights немає — був би 404. -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      if (/\.vercel\.app$/.test(location.hostname)) {
+        var vaScript = document.createElement('script');
+        vaScript.defer = true;
+        vaScript.src = '/_vercel/insights/script.js';
+        document.head.appendChild(vaScript);
+      }
+    </script>
   </head>
   <body class="bg-light font-body leading-relaxed text-dark dark:bg-night dark:text-light">
     <!-- Skip-link забезпечує швидкий доступ клавіатурою до головного вмісту. -->
@@ -369,7 +381,7 @@
         <!-- Панель керування винесена за межі слайдів: стрілки не перекривають відгуки. -->
         <nav class="mt-8 flex items-center justify-center gap-5" aria-label="Керування каруселлю відгуків">
           <button class="swiper-button-prev" type="button" aria-label="Попередній відгук"></button>
-          <div class="swiper-pagination" aria-label="Пагінація відгуків"></div>
+          <div class="swiper-pagination" role="group" aria-label="Пагінація відгуків"></div>
           <button class="swiper-button-next" type="button" aria-label="Наступний відгук"></button>
         </nav>
       </section>

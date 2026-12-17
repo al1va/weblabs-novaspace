@@ -37,3 +37,13 @@
    - `python -m http.server 8000` - якщо встановлено Python, сайт на http://localhost:8000/
    - VS Code: розширення Live Server → «Open with Live Server»
 4. Після змін у класах Tailwind перезібрати стилі: `npm run build:css` (або `npm run watch:css` під час роботи).
+
+## Перевірки перед деплоєм
+
+`npm run check` запускає ті самі перевірки, що й GitHub Actions перед деплоєм на Vercel (потрібен Node 22+):
+
+- `npm run check:html` - валідація HTML (html-validate, налаштування в `.htmlvalidate.json`);
+- `npm run check:js` - синтаксис `js/*.js` та inline-скриптів (`scripts/check-js.mjs`);
+- `npm run check:links` - внутрішні посилання, якорі, `data.json`, дублікати id (`scripts/check-links.mjs`).
+
+Якщо будь-яка перевірка падає, job `deploy` у `.github/workflows/deploy.yml` не запускається.

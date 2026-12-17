@@ -32,6 +32,18 @@
     <meta property="og:image" content="https://weblabs-novaspace.vercel.app/assets/images/hero.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://weblabs-novaspace.vercel.app/assets/images/hero.webp">
+    <!-- Vercel Web Analytics для статичного HTML (без npm-пакета).
+         window.va — черга подій до завантаження скрипта. Сам скрипт підвантажується лише на *.vercel.app:
+         локально й на дзеркалах (Netlify, GitHub Pages) маршруту /_vercel/insights немає — був би 404. -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      if (/\.vercel\.app$/.test(location.hostname)) {
+        var vaScript = document.createElement('script');
+        vaScript.defer = true;
+        vaScript.src = '/_vercel/insights/script.js';
+        document.head.appendChild(vaScript);
+      }
+    </script>
   </head>
   <body class="bg-light font-body leading-relaxed text-dark dark:bg-night dark:text-light">
     <a class="fixed left-3 top-3 z-10 -translate-y-20 bg-dark px-3 py-2 text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-4 focus:ring-accent focus:ring-offset-2" href="#main-content">Перейти до основного вмісту</a>
