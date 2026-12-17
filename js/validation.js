@@ -33,6 +33,17 @@
   const modal = document.getElementById('successModal');
   const closeModalBtn = document.getElementById('closeModalBtn');
 
+  // На сторінках без форми (projects.html, blog.html тощо) скрипт тихо завершується.
+  if (!form) {
+    return;
+  }
+
+  // Форма є, але бракує частини елементів — попереджаємо і не «падаємо».
+  if (!submitBtn || !modal || !closeModalBtn || fields.some((f) => !f.input || !f.error)) {
+    console.warn('Форма зворотного зв\'язку: не знайдено частину елементів DOM. Скрипт не запускається.');
+    return;
+  }
+
   // Елемент, який мав фокус до відкриття модального вікна.
   let lastFocusedElement = null;
   // Прапор уникнення нескінченного циклу подій input під час нормалізації телефону.

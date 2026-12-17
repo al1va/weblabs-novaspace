@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Політика конфіденційності сайту Nova Space (навчальний текст).">
+    <title>Політика конфіденційності — Nova Space</title>
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Шрифти завантажуються без блокування рендерингу; noscript — запасний варіант без JS. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body class="bg-light font-body leading-relaxed text-dark">
+    <a class="fixed left-3 top-3 z-10 -translate-y-20 bg-dark px-3 py-2 text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-4 focus:ring-accent focus:ring-offset-2" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="mx-auto flex w-[calc(100%-2rem)] max-w-6xl flex-wrap items-center justify-between gap-4 py-4 md:gap-8 lg:min-h-[5.5rem] lg:flex-nowrap">
+      <a class="flex shrink-0 items-center gap-3 font-heading font-bold text-black transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html" aria-label="Nova Space — на головну">
+        <img src="assets/icons/logo.svg" alt="" width="40" height="48">
+        <picture>
+          <source
+            media="(prefers-color-scheme: light)"
+            srcset="assets/icons/logo_text_white.svg"
+          >
+          <img
+            src="assets/icons/logo_text_black.svg"
+            alt=""
+            width="180"
+            height="18"
+          >
+        </picture>
+      </a>
+
+      <nav class="order-3 w-full lg:order-none lg:flex-1" aria-label="Головна навігація">
+        <ul class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#about">Про нас</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="projects.html">Проєкти</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="services.html">Послуги</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#gallery">Галерея</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#process">Процес</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="blog.html">Блог</a></li>
+        </ul>
+      </nav>
+
+      <figure class="w-full sm:w-auto" aria-label="Основний заклик до дії">
+        <a class="block w-full rounded-full bg-primary-dark px-5 py-3 text-center font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent sm:w-auto" href="index.html#contact">Почати проєкт</a>
+      </figure>
+    </header>
+
+    <main id="main-content">
+      <article class="mx-auto w-[calc(100%-2rem)] max-w-3xl py-16 md:py-24" aria-labelledby="privacy-title">
+        <header class="mb-10 flex flex-col items-start gap-3">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark">Правова інформація</p>
+          <h1 class="font-heading text-4xl font-bold leading-tight tracking-tight text-black md:text-6xl" id="privacy-title">Політика конфіденційності</h1>
+          <p class="text-sm text-muted">Редакція від <time datetime="2026-12-17">17.12.2026</time></p>
+        </header>
+
+        <!-- Позначка навчального тексту: документ не є юридично чинним. -->
+        <p class="mb-10 rounded-md border-l-4 border-accent bg-white p-4 font-bold" role="note">
+          Навчальний текст. Цей документ створено в межах навчального проєкту для демонстрації структури сайту. Він не є юридично чинною політикою конфіденційності, а бюро «Nova Space» — вигадане.
+        </p>
+
+        <div class="grid gap-8 text-muted">
+          <section aria-labelledby="privacy-general">
+            <h2 class="mb-3 font-heading text-2xl font-bold text-dark" id="privacy-general">1. Загальні положення</h2>
+            <p>Ця політика описує, які дані може залишити відвідувач сайту Nova Space і як вони використовуються.</p>
+          </section>
+
+          <section aria-labelledby="privacy-data">
+            <h2 class="mb-3 font-heading text-2xl font-bold text-dark" id="privacy-data">2. Які дані ми збираємо</h2>
+            <p>Через форму «Розкажіть нам про свій проєкт» відвідувач може ввести:</p>
+            <ul class="mt-3 grid list-disc gap-2 pl-6">
+              <li>ім'я;</li>
+              <li>адресу електронної пошти;</li>
+              <li>номер телефону;</li>
+              <li>текст повідомлення.</li>
+            </ul>
+            <p class="mt-3">Калькулятор вартості працює лише у браузері та нікуди не передає введені значення.</p>
+          </section>
+
+          <section aria-labelledby="privacy-storage">
+            <h2 class="mb-3 font-heading text-2xl font-bold text-dark" id="privacy-storage">3. Обробка та зберігання</h2>
+            <p>У навчальній версії сайту форма лише перевіряє коректність даних у браузері й показує повідомлення про успіх. Дані не надсилаються на сервер, не зберігаються і не передаються третім особам.</p>
+          </section>
+
+          <section aria-labelledby="privacy-third-party">
+            <h2 class="mb-3 font-heading text-2xl font-bold text-dark" id="privacy-third-party">4. Сторонні сервіси</h2>
+            <p>Сторінки сайту завантажують ресурси зі сторонніх сервісів, які можуть отримувати технічні дані браузера (IP-адресу, тип пристрою) відповідно до власних політик:</p>
+            <ul class="mt-3 grid list-disc gap-2 pl-6">
+              <li>Google Fonts — шрифти;</li>
+              <li>jsDelivr — бібліотеки Typed.js, Swiper, Fancybox;</li>
+              <li>YouTube (режим youtube-nocookie) — відеопрезентація;</li>
+              <li>Google Maps — карта розташування.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="privacy-rights">
+            <h2 class="mb-3 font-heading text-2xl font-bold text-dark" id="privacy-rights">5. Права користувача</h2>
+            <p>Користувач може будь-коли запитати, які дані про нього зберігаються, а також вимагати їх виправлення чи видалення.</p>
+          </section>
+
+          <section aria-labelledby="privacy-contacts">
+            <h2 class="mb-3 font-heading text-2xl font-bold text-dark" id="privacy-contacts">6. Контакти</h2>
+            <p>З питань обробки даних: <a class="font-bold text-primary-dark underline underline-offset-4 hover:text-dark" href="mailto:hello@novaspace.example">hello@novaspace.example</a>.</p>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="mx-auto grid w-[calc(100%-2rem)] max-w-6xl gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Nova Space">
+        <a class="flex items-center gap-3" href="index.html" aria-label="Nova Space — на головну">
+          <img src="assets/icons/logo.svg" alt="" width="32" height="38">
+          <picture>
+            <source
+              media="(prefers-color-scheme: light)"
+              srcset="assets/icons/logo_text_white.svg"
+            >
+            <img
+              src="assets/icons/logo_text_black.svg"
+              alt=""
+              width="140"
+              height="14"
+            >
+          </picture>
+        </a>
+
+        <p class="mt-4 text-muted">Архітектура, що має значення.</p>
+      </section>
+
+      <nav aria-label="Навігація у футері">
+        <h2 class="mb-4 font-heading text-base font-bold">Навігація</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li><a class="hover:text-primary-dark" href="index.html#about">Про нас</a></li>
+          <li><a class="hover:text-primary-dark" href="projects.html">Проєкти</a></li>
+          <li><a class="hover:text-primary-dark" href="services.html">Послуги</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#gallery">Галерея</a></li>
+          <li><a class="hover:text-primary-dark" href="blog.html">Блог</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#contact">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <aside aria-labelledby="social-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="social-title">Ми в соцмережах</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.instagram.com/" rel="noreferrer">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.facebook.com/" rel="noreferrer">
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.pinterest.com/" rel="noreferrer">
+              Pinterest
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <section aria-labelledby="legal-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="legal-title">Правова інформація</h2>
+        <p class="text-muted"><small>&copy; 2026 Nova Space. Усі права захищені.</small></p>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="privacy.html" aria-current="page">Політика конфіденційності</a>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="terms.html">Умови використання</a>
+      </section>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Журнал Nova Space: статті про світло, матеріали та підготовку до ремонту.">
+    <title>Блог — Nova Space</title>
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Шрифти завантажуються без блокування рендерингу; noscript — запасний варіант без JS. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Open Graph / Twitter: прев'ю сторінки в соцмережах і месенджерах. -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://weblabs-novaspace.vercel.app/blog.html">
+    <meta property="og:title" content="Блог — Nova Space">
+    <meta property="og:description" content="Журнал Nova Space: статті про світло, матеріали та підготовку до ремонту.">
+    <meta property="og:image" content="https://weblabs-novaspace.vercel.app/assets/images/hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://weblabs-novaspace.vercel.app/assets/images/hero.webp">
+  </head>
+  <body class="bg-light font-body leading-relaxed text-dark">
+    <a class="fixed left-3 top-3 z-10 -translate-y-20 bg-dark px-3 py-2 text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-4 focus:ring-accent focus:ring-offset-2" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="mx-auto flex w-[calc(100%-2rem)] max-w-6xl flex-wrap items-center justify-between gap-4 py-4 md:gap-8 lg:min-h-[5.5rem] lg:flex-nowrap">
+      <a class="flex shrink-0 items-center gap-3 font-heading font-bold text-black transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html" aria-label="Nova Space — на головну">
+        <img src="assets/icons/logo.svg" alt="" width="40" height="48">
+        <picture>
+          <source
+            media="(prefers-color-scheme: light)"
+            srcset="assets/icons/logo_text_white.svg"
+          >
+          <img
+            src="assets/icons/logo_text_black.svg"
+            alt=""
+            width="180"
+            height="18"
+          >
+        </picture>
+      </a>
+
+      <nav class="order-3 w-full lg:order-none lg:flex-1" aria-label="Головна навігація">
+        <ul class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#about">Про нас</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="projects.html">Проєкти</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="services.html">Послуги</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#gallery">Галерея</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#process">Процес</a></li>
+          <li><a class="font-bold text-primary-dark transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="blog.html" aria-current="page">Блог</a></li>
+        </ul>
+      </nav>
+
+      <figure class="w-full sm:w-auto" aria-label="Основний заклик до дії">
+        <a class="block w-full rounded-full bg-primary-dark px-5 py-3 text-center font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent sm:w-auto" href="index.html#contact">Почати проєкт</a>
+      </figure>
+    </header>
+
+    <main id="main-content">
+      <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" aria-labelledby="blog-title">
+        <header class="mb-12 flex flex-col items-start gap-3">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark">Журнал Nova Space</p>
+          <h1 class="font-heading text-5xl font-bold leading-tight tracking-tight text-black md:text-7xl" id="blog-title">Ідеї та знання для вашого простору</h1>
+        </header>
+
+        <!-- id статей збігаються з якорями на головній: blog.html#article-light тощо -->
+        <ul class="grid max-w-3xl gap-12">
+          <li>
+            <article class="scroll-mt-8 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] md:p-10" id="article-light" aria-labelledby="article-light-title">
+              <p class="font-mono text-sm text-secondary-dark"><time datetime="2026-01-15">15.01.2026</time></p>
+              <h2 class="mt-3 font-heading text-3xl font-bold" id="article-light-title">Як світло змінює сприйняття інтер'єру</h2>
+              <div class="mt-6 grid gap-4 text-muted">
+                <p>Одна й та сама кімната вдень і ввечері — це два різні простори. Природне світло задає настрій і ритм дня, штучне — продовжує його після заходу сонця. Тому освітлення ми плануємо разом із розстановкою меблів, а не після.</p>
+                <p>Базове правило — три рівні світла. Загальне рівномірно заповнює кімнату, робоче освітлює конкретні зони (стільницю, письмовий стіл, місце для читання), акцентне підкреслює текстури, картини чи нішу.</p>
+                <p>Колірна температура теж важлива: теплі 2700–3000 K підходять для вітальні та спальні, нейтральні 3500–4000 K — для кухні й робочих зон. Змішувати різну температуру в одному полі зору не варто — простір починає виглядати випадковим.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="scroll-mt-8 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] md:p-10" id="article-materials" aria-labelledby="article-materials-title">
+              <p class="font-mono text-sm text-secondary-dark"><time datetime="2025-12-10">10.12.2025</time></p>
+              <h2 class="mt-3 font-heading text-3xl font-bold" id="article-materials-title">Матеріали, які залишаються актуальними</h2>
+              <div class="mt-6 grid gap-4 text-muted">
+                <p>Модні фактури швидко старіють, а натуральні матеріали з часом лише набувають характеру. Масив дерева, натуральний камінь, вапняна штукатурка, льон і вовна — основа інтер'єрів, які не доведеться переробляти через кілька років.</p>
+                <p>Обираючи оздоблення, ставте три запитання: як матеріал виглядатиме через десять років, чи можна його відремонтувати локально і як він поводиться у вологих зонах. Дубова підлога, яку можна відшліфувати, часто вигідніша за дешевший ламінат, який доведеться повністю міняти.</p>
+                <p>Яскраві акценти краще залишити для того, що легко замінити: текстилю, декору, однієї пофарбованої стіни.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="scroll-mt-8 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] md:p-10" id="article-process" aria-labelledby="article-process-title">
+              <p class="font-mono text-sm text-secondary-dark"><time datetime="2025-11-03">03.11.2025</time></p>
+              <h2 class="mt-3 font-heading text-3xl font-bold" id="article-process-title">Що потрібно знати перед стартом ремонту</h2>
+              <div class="mt-6 grid gap-4 text-muted">
+                <p>Найдорожчі помилки ремонту закладаються ще до його початку. Перед першою зустріччю з дизайн-бюро корисно підготувати кілька речей:</p>
+                <ul class="grid list-disc gap-2 pl-6">
+                  <li>обмірний план або технічний паспорт приміщення;</li>
+                  <li>список того, хто житиме чи працюватиме в просторі, і їхні звички;</li>
+                  <li>реалістичний бюджет із запасом 10–15 % на непередбачене;</li>
+                  <li>добірку фото інтер'єрів, які подобаються, і тих, що точно ні.</li>
+                </ul>
+                <p>Чим точніше бриф, тим менше переробок на етапі концепції. А детальний проєкт до старту робіт дозволяє будівельникам рахувати кошторис за кресленнями, а не «на око».</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="mx-auto grid w-[calc(100%-2rem)] max-w-6xl gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Nova Space">
+        <a class="flex items-center gap-3" href="index.html" aria-label="Nova Space — на головну">
+          <img src="assets/icons/logo.svg" alt="" width="32" height="38">
+          <picture>
+            <source
+              media="(prefers-color-scheme: light)"
+              srcset="assets/icons/logo_text_white.svg"
+            >
+            <img
+              src="assets/icons/logo_text_black.svg"
+              alt=""
+              width="140"
+              height="14"
+            >
+          </picture>
+        </a>
+
+        <p class="mt-4 text-muted">Архітектура, що має значення.</p>
+      </section>
+
+      <nav aria-label="Навігація у футері">
+        <h2 class="mb-4 font-heading text-base font-bold">Навігація</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li><a class="hover:text-primary-dark" href="index.html#about">Про нас</a></li>
+          <li><a class="hover:text-primary-dark" href="projects.html">Проєкти</a></li>
+          <li><a class="hover:text-primary-dark" href="services.html">Послуги</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#gallery">Галерея</a></li>
+          <li><a class="hover:text-primary-dark" href="blog.html" aria-current="page">Блог</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#contact">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <aside aria-labelledby="social-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="social-title">Ми в соцмережах</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.instagram.com/" rel="noreferrer">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.facebook.com/" rel="noreferrer">
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.pinterest.com/" rel="noreferrer">
+              Pinterest
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <section aria-labelledby="legal-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="legal-title">Правова інформація</h2>
+        <p class="text-muted"><small>&copy; 2026 Nova Space. Усі права захищені.</small></p>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="privacy.html">Політика конфіденційності</a>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="terms.html">Умови використання</a>
+      </section>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Проєкти архітектурного бюро Nova Space: приватний будинок, квартира та офіс.">
+    <title>Проєкти — Nova Space</title>
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Шрифти завантажуються без блокування рендерингу; noscript — запасний варіант без JS. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Open Graph / Twitter: прев'ю сторінки в соцмережах і месенджерах. -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://weblabs-novaspace.vercel.app/projects.html">
+    <meta property="og:title" content="Проєкти — Nova Space">
+    <meta property="og:description" content="Проєкти архітектурного бюро Nova Space: приватний будинок, квартира та офіс.">
+    <meta property="og:image" content="https://weblabs-novaspace.vercel.app/assets/images/project-1.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://weblabs-novaspace.vercel.app/assets/images/project-1.webp">
+  </head>
+  <body class="bg-light font-body leading-relaxed text-dark">
+    <a class="fixed left-3 top-3 z-10 -translate-y-20 bg-dark px-3 py-2 text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-4 focus:ring-accent focus:ring-offset-2" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="mx-auto flex w-[calc(100%-2rem)] max-w-6xl flex-wrap items-center justify-between gap-4 py-4 md:gap-8 lg:min-h-[5.5rem] lg:flex-nowrap">
+      <a class="flex shrink-0 items-center gap-3 font-heading font-bold text-black transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html" aria-label="Nova Space — на головну">
+        <img src="assets/icons/logo.svg" alt="" width="40" height="48">
+        <picture>
+          <source
+            media="(prefers-color-scheme: light)"
+            srcset="assets/icons/logo_text_white.svg"
+          >
+          <img
+            src="assets/icons/logo_text_black.svg"
+            alt=""
+            width="180"
+            height="18"
+          >
+        </picture>
+      </a>
+
+      <nav class="order-3 w-full lg:order-none lg:flex-1" aria-label="Головна навігація">
+        <ul class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#about">Про нас</a></li>
+          <li><a class="font-bold text-primary-dark transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="projects.html" aria-current="page">Проєкти</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="services.html">Послуги</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#gallery">Галерея</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#process">Процес</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="blog.html">Блог</a></li>
+        </ul>
+      </nav>
+
+      <figure class="w-full sm:w-auto" aria-label="Основний заклик до дії">
+        <a class="block w-full rounded-full bg-primary-dark px-5 py-3 text-center font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent sm:w-auto" href="index.html#contact">Почати проєкт</a>
+      </figure>
+    </header>
+
+    <main id="main-content">
+      <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" aria-labelledby="projects-title">
+        <header class="mb-12 flex flex-col items-start gap-3">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark">Портфоліо</p>
+          <h1 class="font-heading text-5xl font-bold leading-tight tracking-tight text-black md:text-7xl" id="projects-title">Проєкти, якими ми пишаємося</h1>
+          <p class="max-w-2xl text-lg text-muted">Три об'єкти різного масштабу: приватний будинок, міська квартира та офіс. Кожен починався з розмови про те, як люди житимуть і працюватимуть у просторі.</p>
+        </header>
+
+        <ul class="grid gap-16">
+          <!-- id збігаються з якорями на головній: projects.html#project-hillside тощо -->
+          <li>
+            <article class="grid scroll-mt-8 items-center gap-8 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] md:p-10 lg:grid-cols-2 lg:gap-12" id="project-hillside" aria-labelledby="project-hillside-title">
+              <img class="h-72 w-full rounded-md object-cover lg:h-full" src="assets/images/project-1.webp" width="800" height="482" alt="Приватний будинок на схилі з панорамними вікнами" decoding="async">
+              <div class="flex flex-col items-start gap-4">
+                <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Житлова архітектура</p>
+                <h2 class="font-heading text-3xl font-bold md:text-4xl" id="project-hillside-title">Будинок на схилі</h2>
+                <p class="text-muted">Будинок для родини з трьох людей на ділянці з перепадом висот у шість метрів. Ми не вирівнювали рельєф, а вписали в нього три рівні: вхідна зона зверху, вітальня з терасою посередині, спальні — найнижче, ближче до саду.</p>
+                <p class="text-muted">Панорамні вікна орієнтовані на схід і південь, тому денне світло заходить у кожну кімнату, а глибокі виноси даху захищають від літнього сонця.</p>
+                <dl class="grid w-full grid-cols-3 gap-4 border-t border-gray pt-4">
+                  <div>
+                    <dt class="text-sm text-muted">Площа</dt>
+                    <dd class="font-heading text-xl font-bold">240 м²</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-muted">Рік</dt>
+                    <dd class="font-heading text-xl font-bold">2024</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-muted">Локація</dt>
+                    <dd class="font-heading text-xl font-bold">Яремче</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="grid scroll-mt-8 items-center gap-8 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] md:p-10 lg:grid-cols-2 lg:gap-12" id="project-apartment" aria-labelledby="project-apartment-title">
+              <img class="h-72 w-full rounded-md object-cover lg:h-full" src="assets/images/project-2.webp" width="800" height="482" alt="Світла вітальня сучасної квартири в центрі міста" loading="lazy" decoding="async">
+              <div class="flex flex-col items-start gap-4">
+                <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Інтер'єр квартири</p>
+                <h2 class="font-heading text-3xl font-bold md:text-4xl" id="project-apartment-title">Квартира в центрі</h2>
+                <p class="text-muted">Квартира в будинку початку XX століття з високими стелями, але темним коридором і тісною кухнею. Ми відкрили кухню до вітальні, перенесли гардероб у колишню комору й отримали наскрізний простір, який провітрюється і освітлюється з двох боків.</p>
+                <p class="text-muted">Історичні елементи — ліпнину та дубовий паркет — відреставрували, а нові меблі підібрали стриманими, щоб вони не сперечалися з архітектурою.</p>
+                <dl class="grid w-full grid-cols-3 gap-4 border-t border-gray pt-4">
+                  <div>
+                    <dt class="text-sm text-muted">Площа</dt>
+                    <dd class="font-heading text-xl font-bold">85 м²</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-muted">Рік</dt>
+                    <dd class="font-heading text-xl font-bold">2025</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-muted">Локація</dt>
+                    <dd class="font-heading text-xl font-bold">Львів</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="grid scroll-mt-8 items-center gap-8 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] md:p-10 lg:grid-cols-2 lg:gap-12" id="project-office" aria-labelledby="project-office-title">
+              <img class="h-72 w-full rounded-md object-cover lg:h-full" src="assets/images/project-3.webp" width="800" height="482" alt="Офісний простір із відкритими робочими зонами" loading="lazy" decoding="async">
+              <div class="flex flex-col items-start gap-4">
+                <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Комерційний простір</p>
+                <h2 class="font-heading text-3xl font-bold md:text-4xl" id="project-office-title">Офіс для команди</h2>
+                <p class="text-muted">Офіс для IT-команди з 40 людей, які працюють у гібридному форматі. Замість закріплених столів ми запроєктували зони під різні задачі: тихі кабінки для зосередженої роботи, переговорні різного розміру та кухню, що слугує місцем для спільних зустрічей.</p>
+                <p class="text-muted">Акустичні панелі зі спресованого льону та рослинні перегородки знижують шум без глухих стін.</p>
+                <dl class="grid w-full grid-cols-3 gap-4 border-t border-gray pt-4">
+                  <div>
+                    <dt class="text-sm text-muted">Площа</dt>
+                    <dd class="font-heading text-xl font-bold">420 м²</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-muted">Рік</dt>
+                    <dd class="font-heading text-xl font-bold">2025</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-muted">Локація</dt>
+                    <dd class="font-heading text-xl font-bold">Київ</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <p class="mt-16 flex flex-wrap gap-4">
+          <a class="rounded-full bg-primary-dark px-5 py-3 font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#contact">Обговорити свій проєкт</a>
+          <a class="rounded-full border border-gray px-5 py-3 transition-colors hover:border-primary-dark hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="services.html">Розрахувати вартість</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="mx-auto grid w-[calc(100%-2rem)] max-w-6xl gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Nova Space">
+        <a class="flex items-center gap-3" href="index.html" aria-label="Nova Space — на головну">
+          <img src="assets/icons/logo.svg" alt="" width="32" height="38">
+          <picture>
+            <source
+              media="(prefers-color-scheme: light)"
+              srcset="assets/icons/logo_text_white.svg"
+            >
+            <img
+              src="assets/icons/logo_text_black.svg"
+              alt=""
+              width="140"
+              height="14"
+            >
+          </picture>
+        </a>
+
+        <p class="mt-4 text-muted">Архітектура, що має значення.</p>
+      </section>
+
+      <nav aria-label="Навігація у футері">
+        <h2 class="mb-4 font-heading text-base font-bold">Навігація</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li><a class="hover:text-primary-dark" href="index.html#about">Про нас</a></li>
+          <li><a class="hover:text-primary-dark" href="projects.html" aria-current="page">Проєкти</a></li>
+          <li><a class="hover:text-primary-dark" href="services.html">Послуги</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#gallery">Галерея</a></li>
+          <li><a class="hover:text-primary-dark" href="blog.html">Блог</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#contact">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <aside aria-labelledby="social-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="social-title">Ми в соцмережах</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.instagram.com/" rel="noreferrer">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.facebook.com/" rel="noreferrer">
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.pinterest.com/" rel="noreferrer">
+              Pinterest
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <section aria-labelledby="legal-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="legal-title">Правова інформація</h2>
+        <p class="text-muted"><small>&copy; 2026 Nova Space. Усі права захищені.</small></p>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="privacy.html">Політика конфіденційності</a>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="terms.html">Умови використання</a>
+      </section>
+    </footer>
+  </body>
+</html>

@@ -39,6 +39,12 @@
   };
 
   const missing = Object.keys(elements).filter((name) => !elements[name]);
+
+  // Калькулятора на сторінці немає взагалі (наприклад, blog.html) — тихо завершуємо роботу.
+  if (missing.length === Object.keys(elements).length) {
+    return;
+  }
+
   if (missing.length > 0) {
     console.warn(
       'Калькулятор вартості: не знайдено елементи DOM — ' +

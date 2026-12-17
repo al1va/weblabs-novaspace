@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Послуги архітектурного бюро Nova Space і калькулятор орієнтовної вартості проєкту.">
+    <title>Послуги та вартість — Nova Space</title>
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Шрифти завантажуються без блокування рендерингу; noscript — запасний варіант без JS. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@400;700&display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Open Graph / Twitter: прев'ю сторінки в соцмережах і месенджерах. -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://weblabs-novaspace.vercel.app/services.html">
+    <meta property="og:title" content="Послуги та вартість — Nova Space">
+    <meta property="og:description" content="Послуги архітектурного бюро Nova Space і калькулятор орієнтовної вартості проєкту.">
+    <meta property="og:image" content="https://weblabs-novaspace.vercel.app/assets/images/hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://weblabs-novaspace.vercel.app/assets/images/hero.webp">
+  </head>
+  <body class="bg-light font-body leading-relaxed text-dark">
+    <a class="fixed left-3 top-3 z-10 -translate-y-20 bg-dark px-3 py-2 text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-4 focus:ring-accent focus:ring-offset-2" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="mx-auto flex w-[calc(100%-2rem)] max-w-6xl flex-wrap items-center justify-between gap-4 py-4 md:gap-8 lg:min-h-[5.5rem] lg:flex-nowrap">
+      <a class="flex shrink-0 items-center gap-3 font-heading font-bold text-black transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html" aria-label="Nova Space — на головну">
+        <img src="assets/icons/logo.svg" alt="" width="40" height="48">
+        <picture>
+          <source
+            media="(prefers-color-scheme: light)"
+            srcset="assets/icons/logo_text_white.svg"
+          >
+          <img
+            src="assets/icons/logo_text_black.svg"
+            alt=""
+            width="180"
+            height="18"
+          >
+        </picture>
+      </a>
+
+      <nav class="order-3 w-full lg:order-none lg:flex-1" aria-label="Головна навігація">
+        <ul class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#about">Про нас</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="projects.html">Проєкти</a></li>
+          <li><a class="font-bold text-primary-dark transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="services.html" aria-current="page">Послуги</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#gallery">Галерея</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#process">Процес</a></li>
+          <li><a class="transition-colors hover:text-primary-dark focus:outline-none focus:ring-4 focus:ring-accent" href="blog.html">Блог</a></li>
+        </ul>
+      </nav>
+
+      <figure class="w-full sm:w-auto" aria-label="Основний заклик до дії">
+        <a class="block w-full rounded-full bg-primary-dark px-5 py-3 text-center font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent sm:w-auto" href="index.html#contact">Почати проєкт</a>
+      </figure>
+    </header>
+
+    <main id="main-content">
+      <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" aria-labelledby="services-title">
+        <header class="mb-12 flex flex-col items-start gap-3">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-primary-dark">Що ми робимо</p>
+          <h1 class="font-heading text-5xl font-bold leading-tight tracking-tight text-black md:text-7xl" id="services-title">Послуги для вашого простору</h1>
+          <p class="max-w-2xl text-lg text-muted">Беремо на себе окремий етап або весь шлях — від першого ескізу до останньої лампи. Нижче можна розрахувати орієнтовну вартість проєктування.</p>
+        </header>
+
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <li>
+            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <h2 class="font-heading text-2xl font-bold">Архітектурне проєктування</h2>
+              <p class="mt-4 text-muted">Створюємо архітектурні рішення від концепції до реалізації: ескізний проєкт, робоча документація, погодження.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <h2 class="font-heading text-2xl font-bold">Дизайн інтер'єру</h2>
+              <p class="mt-4 text-muted">Проєктуємо функціональні та виразні інтер'єри для життя і роботи: планування, освітлення, матеріали, меблі.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <h2 class="font-heading text-2xl font-bold">Авторський нагляд</h2>
+              <p class="mt-4 text-muted">Супроводжуємо будівництво, щоб задум залишався незмінним: виїзди на об'єкт, контроль відповідності проєкту.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <h2 class="font-heading text-2xl font-bold">Ландшафтний дизайн</h2>
+              <p class="mt-4 text-muted">Проєктуємо зовнішні простори, що продовжують архітектуру: тераси, доріжки, озеленення, освітлення саду.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <h2 class="font-heading text-2xl font-bold">Комплектація проєкту</h2>
+              <p class="mt-4 text-muted">Підбираємо матеріали, меблі та освітлення під єдину концепцію і координуємо постачання.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <h2 class="font-heading text-2xl font-bold">Реконструкція</h2>
+              <p class="mt-4 text-muted">Оновлюємо наявні простори, зберігаючи їхню цінність і характер: обстеження, перепланування, реставрація.</p>
+            </article>
+          </li>
+        </ul>
+
+        <!-- Калькулятор: та сама розмітка й id, що на головній, — його обслуговує js/widget.js. -->
+        <aside class="mt-16 max-w-2xl rounded-md bg-brown p-6 md:p-12" id="calculator" aria-labelledby="calculator-title">
+          <h2 class="font-heading text-2xl font-bold text-white" id="calculator-title">Розрахувати орієнтовну вартість</h2>
+
+          <form class="mt-6 grid gap-6 md:grid-cols-2 md:gap-8" novalidate>
+            <fieldset class="grid gap-4 md:col-span-2">
+              <legend class="mb-2 font-bold text-white">Параметри проєкту</legend>
+
+              <p>
+                <label class="mb-1 block font-bold text-white" for="area">
+                  Площа об'єкта, м²
+                </label>
+                <span class="mt-1 flex items-center gap-3">
+                  <input
+                    id="area"
+                    name="area"
+                    type="range"
+                    min="10"
+                    max="1000"
+                    step="1"
+                    value="10"
+                    class="block h-11 min-w-0 flex-1 appearance-none cursor-pointer bg-white rounded-lg border border-gray focus:outline-none focus:ring-4 focus:ring-accent"
+                    aria-valuemin="10"
+                    aria-valuemax="1000"
+                    aria-valuenow="10"
+                  >
+                  <label class="sr-only" for="area-number">Площа об'єкта, м² — введення числом</label>
+                  <input
+                    id="area-number"
+                    name="area-number"
+                    type="number"
+                    min="10"
+                    max="1000"
+                    step="1"
+                    value="10"
+                    inputmode="numeric"
+                    class="h-11 w-24 shrink-0 rounded-lg border border-gray bg-white px-3 text-center font-mono text-dark focus:outline-none focus:ring-4 focus:ring-accent"
+                    aria-invalid="false"
+                    aria-describedby="error-area"
+                  >
+                </span>
+                <span id="error-area" class="hidden mt-1 block rounded-sm bg-white px-2 py-1 text-sm text-red-600" role="alert">Введіть площу від 10 до 1000 м²</span>
+              </p>
+
+              <p>
+                <label class="mb-1 block font-bold text-white" for="project-type">Тип проєкту</label>
+                <select
+                  id="project-type"
+                  name="project-type"
+                  class="block h-11 w-full rounded-xl border border-gray bg-white px-3 text-dark focus:outline-none focus:ring-4 focus:ring-accent"
+                >
+                  <option value="apartment">Квартира — 400 грн/м²</option>
+                  <option value="house">Приватний будинок — 500 грн/м²</option>
+                  <option value="commercial">Комерційний об'єкт (бізнес) — 600 грн/м²</option>
+                </select>
+              </p>
+
+              <p class="flex flex-col gap-3">
+                <label class="flex items-center gap-2 text-white" for="viz-opt">
+                  <input type="checkbox" id="viz-opt" name="viz-opt" class="rounded text-accent focus:ring-accent">
+                  <span>3D-візуалізація (+5 000 грн)</span>
+                </label>
+                <label class="flex items-center gap-2 text-white" for="supervision-opt">
+                  <input type="checkbox" id="supervision-opt" name="supervision-opt" class="rounded text-accent focus:ring-accent">
+                  <span>Авторський нагляд (+8 000 грн)</span>
+                </label>
+              </p>
+            </fieldset>
+
+            <p class="flex flex-col gap-1">
+              <span class="text-sm text-light">Орієнтовна вартість проєкту</span>
+              <output id="total-price" class="block font-heading text-2xl font-bold text-accent" aria-live="polite">—</output>
+            </p>
+          </form>
+        </aside>
+
+        <p class="mt-8">
+          <a class="inline-block rounded-full bg-primary-dark px-5 py-3 font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent" href="index.html#contact">Обговорити проєкт</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="mx-auto grid w-[calc(100%-2rem)] max-w-6xl gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Nova Space">
+        <a class="flex items-center gap-3" href="index.html" aria-label="Nova Space — на головну">
+          <img src="assets/icons/logo.svg" alt="" width="32" height="38">
+          <picture>
+            <source
+              media="(prefers-color-scheme: light)"
+              srcset="assets/icons/logo_text_white.svg"
+            >
+            <img
+              src="assets/icons/logo_text_black.svg"
+              alt=""
+              width="140"
+              height="14"
+            >
+          </picture>
+        </a>
+
+        <p class="mt-4 text-muted">Архітектура, що має значення.</p>
+      </section>
+
+      <nav aria-label="Навігація у футері">
+        <h2 class="mb-4 font-heading text-base font-bold">Навігація</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li><a class="hover:text-primary-dark" href="index.html#about">Про нас</a></li>
+          <li><a class="hover:text-primary-dark" href="projects.html">Проєкти</a></li>
+          <li><a class="hover:text-primary-dark" href="services.html" aria-current="page">Послуги</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#gallery">Галерея</a></li>
+          <li><a class="hover:text-primary-dark" href="blog.html">Блог</a></li>
+          <li><a class="hover:text-primary-dark" href="index.html#contact">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <aside aria-labelledby="social-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="social-title">Ми в соцмережах</h2>
+
+        <ul class="grid gap-2 text-muted">
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.instagram.com/" rel="noreferrer">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.facebook.com/" rel="noreferrer">
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a class="hover:text-primary-dark" href="https://www.pinterest.com/" rel="noreferrer">
+              Pinterest
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <section aria-labelledby="legal-title">
+        <h2 class="mb-4 font-heading text-base font-bold" id="legal-title">Правова інформація</h2>
+        <p class="text-muted"><small>&copy; 2026 Nova Space. Усі права захищені.</small></p>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="privacy.html">Політика конфіденційності</a>
+        <a class="mt-2 block text-muted hover:text-primary-dark" href="terms.html">Умови використання</a>
+      </section>
+    </footer>
+
+    <!-- Калькулятор вартості -->
+    <script src="js/widget.js" defer></script>
+  </body>
+</html>
