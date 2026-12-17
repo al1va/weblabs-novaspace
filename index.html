@@ -155,46 +155,9 @@
           <a class="shrink-0 rounded-full bg-primary-dark px-5 py-3 font-bold text-white transition-colors hover:bg-dark focus:outline-none focus:ring-4 focus:ring-accent" href="projects.html">Дивитися проєкти</a>
         </header>
 
-        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="all-projects">
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <figure class="flex h-full flex-col">
-                <img class="mb-6 -mx-6 -mt-6 h-56 w-[calc(100%+3rem)] max-w-none object-cover" src="assets/images/project-1.webp" width="800" height="482" alt="Зображення проєкту приватного будинку" loading="lazy" decoding="async">
-                <figcaption class="flex flex-1 flex-col items-start gap-3">
-                  <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Житлова архітектура</p>
-                  <h3 class="font-heading text-2xl font-bold">Будинок на схилі</h3>
-                  <a class="mt-auto font-bold text-primary-dark underline underline-offset-4 hover:text-dark" href="projects.html#project-hillside">Переглянути проєкт</a>
-                </figcaption>
-              </figure>
-            </article>
-          </li>
-
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <figure class="flex h-full flex-col">
-                <img class="mb-6 -mx-6 -mt-6 h-56 w-[calc(100%+3rem)] max-w-none object-cover" src="assets/images/project-2.webp" width="800" height="482" alt="Зображення проєкту сучасної квартири" loading="lazy" decoding="async">
-                <figcaption class="flex flex-1 flex-col items-start gap-3">
-                  <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Інтер'єр квартири</p>
-                  <h3 class="font-heading text-2xl font-bold">Квартира в центрі</h3>
-                  <a class="mt-auto font-bold text-primary-dark underline underline-offset-4 hover:text-dark" href="projects.html#project-apartment">Переглянути проєкт</a>
-                </figcaption>
-              </figure>
-            </article>
-          </li>
-
-          <li>
-            <article class="h-full rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <figure class="flex h-full flex-col">
-                <img class="mb-6 -mx-6 -mt-6 h-56 w-[calc(100%+3rem)] max-w-none object-cover" src="assets/images/project-3.webp" width="800" height="482" alt="Зображення проєкту офісного простору" loading="lazy" decoding="async">
-                <figcaption class="flex flex-1 flex-col items-start gap-3">
-                  <p class="font-mono text-xs uppercase tracking-widest text-primary-dark">Комерційний простір</p>
-                  <h3 class="font-heading text-2xl font-bold">Офіс для команди</h3>
-                  <a class="mt-auto font-bold text-primary-dark underline underline-offset-4 hover:text-dark" href="projects.html#project-office">Переглянути проєкт</a>
-                </figcaption>
-              </figure>
-            </article>
-          </li>
-        </ul>
+        <!-- Картки виводить js/content.js із data.json (fetch). Без JS — повідомлення нижче. -->
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="all-projects" data-content="projects" data-view="card"></ul>
+        <noscript><p class="text-muted">Щоб побачити проєкти, увімкніть JavaScript.</p></noscript>
       </section>
 
       <section class="mx-auto w-[calc(100%-2rem)] max-w-6xl py-16 md:py-24" id="services" aria-labelledby="services-title">
@@ -454,47 +417,9 @@
           <a class="shrink-0 font-bold text-primary-dark underline underline-offset-4 hover:text-primary-dark" href="blog.html">Читати всі статті</a>
         </header>
 
-        <ul class="grid gap-6 md:grid-cols-3" id="all-articles">
-          <li>
-            <article class="flex h-full flex-col gap-4 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1">
-              <p class="font-mono text-sm text-secondary-dark"><time datetime="2026-01-15">15.01.2026</time></p>
-              <h3 class="font-heading text-2xl font-bold">
-                <a class="hover:text-primary-dark" href="blog.html#article-light">
-                  Як світло змінює сприйняття інтер'єру
-                </a>
-              </h3>
-              <p class="text-muted">
-                Практичні принципи роботи з природним і штучним освітленням.
-              </p>
-            </article>
-          </li>
-
-          <li>
-            <article class="flex h-full flex-col gap-4 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1">
-              <p class="font-mono text-sm text-secondary-dark"><time datetime="2025-12-10">10.12.2025</time></p>
-              <h3 class="font-heading text-2xl font-bold">
-                <a class="hover:text-primary-dark" href="blog.html#article-materials">
-                  Матеріали, які залишаються актуальними
-                </a>
-              </h3>
-              <p class="text-muted">Як обирати оздоблення, що служитиме роками.</p>
-            </article>
-          </li>
-
-          <li>
-            <article class="flex h-full flex-col gap-4 rounded-md bg-white p-6 shadow-[0_1rem_2.5rem_rgb(27_31_31_/_10%)] transition duration-300 hover:-translate-y-1">
-              <p class="font-mono text-sm text-secondary-dark"><time datetime="2025-11-03">03.11.2025</time></p>
-              <h3 class="font-heading text-2xl font-bold">
-                <a class="hover:text-primary-dark" href="blog.html#article-process">
-                  Що потрібно знати перед стартом ремонту
-                </a>
-              </h3>
-              <p class="text-muted">
-                Короткий гід з підготовки до роботи з дизайн-бюро.
-              </p>
-            </article>
-          </li>
-        </ul>
+        <!-- Картки виводить js/content.js із data.json (fetch). Без JS — повідомлення нижче. -->
+        <ul class="grid gap-6 md:grid-cols-3" id="all-articles" data-content="articles" data-view="card"></ul>
+        <noscript><p class="text-muted">Щоб побачити статті, увімкніть JavaScript.</p></noscript>
       </section>
 
       <section class="w-full max-w-none bg-primary-dark px-4 py-16 text-white md:px-8 md:py-24" id="contact" aria-labelledby="contact-title">
@@ -646,5 +571,7 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/dist/typed.umd.js" defer></script>
   <!-- Ініціалізація інтерактивних елементів у окремому файлі -->
   <script src="js/main.js" defer></script>
+  <!-- Проєкти та статті з data.json -->
+  <script src="js/content.js" defer></script>
   </body>
 </html>
