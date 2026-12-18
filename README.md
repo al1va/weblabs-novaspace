@@ -15,7 +15,7 @@
 - JavaScript (vanilla, без фреймворків): `fetch` + `async/await`, `localStorage`
 - Бібліотеки з CDN: Typed.js, Swiper, Fancybox
 - Git, GitHub, GitHub Actions (перевірки та деплой)
-- Vercel (основний деплой, Web Analytics), GitHub Pages, Netlify
+- Vercel (основний деплой та Web Analytics), GitHub Pages, Netlify
 
 ## Можливості
 
